@@ -118,8 +118,9 @@ section{padding:clamp(44px,6vw,80px) 0;border-bottom:1px solid var(--line);scrol
 .tabs button span{margin-left:4px;font-size:12.5px;opacity:.7}
 .tabs button:hover{color:var(--ink);border-color:var(--ash)}
 .tabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.gallery{columns:4 220px;column-gap:12px}
-.gallery figure{position:relative;break-inside:avoid;margin:0 0 12px;background:var(--mat);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;align-items:start}
+.gallery figure.wide{grid-column:span 2}
+.gallery figure{position:relative;margin:0;background:var(--mat);border:1px solid var(--line);border-radius:4px;overflow:hidden}
 .gallery button{display:block;width:100%;border:0;background:none;padding:0;cursor:zoom-in;overflow:hidden}
 .gallery img{width:100%;transition:transform .4s ease}
 .gallery button:hover img{transform:scale(1.04)}
@@ -164,7 +165,7 @@ dialog::backdrop{background:rgba(12,12,14,.94)}
 @media (max-width:520px){
   .nav ul a{padding:8px 7px;font-size:14px}
   .brand span{display:none}
-  .gallery{columns:2 140px}
+  .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -316,7 +317,7 @@ const WORKS = [
   ["char-syringe","char","캐릭터 디자인","청록색 조끼에 흰 가운을 두르고 큰 주사기 모양 총을 띄운 캐릭터"],
   ["dragon","creature","용 일러스트","균열 사이로 용암빛이 번지는 몸에 불타는 날개를 펼친 용"],
   ["dragon-sheet","creature","용 디자인 시트","사람과 크기를 비교한 용의 옆, 정면, 위에서 본 네 가지 시점 디자인 시트"],
-  ["bg-underpass","bg","배경 디자인","2098 언더패스 표지판과 경고등, 무너진 선로가 이어지는 폐허 지하 통로"],
+  ["bg-underpass","bg","배경 디자인","2098 언더패스 표지판과 경고등, 무너진 선로가 이어지는 폐허 지하 통로",0,1],
   ["boy","illust","점프 컷 원화","가방을 휘두르며 아래에서 올려다본 각도로 뛰어오르는 교복 차림의 소년"],
   ["lab","illust","상황 표현 · 2024","무너진 연구소에서 못 박힌 배트를 휘두르며 좀비를 쓰러뜨리는 인물들",1],
   ["battle","illust","상황 표현 · 2025","무너진 유적 속에서 촉수 괴물들과 싸우는 인물들"],
@@ -351,8 +352,8 @@ document.getElementById("tabs").innerHTML = TABS.map(([k,n]) => {
   const c = k === "all" ? WORKS.length : WORKS.filter(w => w[1] === k).length;
   return `<button type="button" role="tab" data-k="${k}" aria-selected="${k==="all"}">${esc(n)} <span>${c}</span></button>`;
 }).join("");
-document.getElementById("gallery").innerHTML = WORKS.map(([f,k,cap,alt,award]) =>
-  `<figure data-k="${k}">${award?'<span class="award">수상작</span>':''}<button type="button" data-full="assets/${f}.webp" data-cap="${esc(cap)}"><img src="assets/${f}.webp" loading="lazy" alt="${esc(alt)}"></button><figcaption>${esc(cap)}</figcaption></figure>`).join("");
+document.getElementById("gallery").innerHTML = WORKS.map(([f,k,cap,alt,award,wide]) =>
+  `<figure data-k="${k}"${wide?' class="wide"':''}>${award?'<span class="award">수상작</span>':''}<button type="button" data-full="assets/${f}.webp" data-cap="${esc(cap)}"><img src="assets/${f}.webp" loading="lazy" alt="${esc(alt)}"></button><figcaption>${esc(cap)}</figcaption></figure>`).join("");
 
 const cb = document.getElementById("copyAcct");
 cb.addEventListener("click", () => {
