@@ -407,6 +407,19 @@ document.getElementById("lbClose").onclick = () => lb.close();
 lb.addEventListener("click", e => { if (e.target === lb || e.target.classList.contains("stage") || e.target.classList.contains("lb")) lb.close(); });
 lb.addEventListener("keydown", e => { if (e.key === "ArrowLeft") show(cur - 1); if (e.key === "ArrowRight") show(cur + 1); });
 }
+// 페이지 안 이동: 화면만 옮기고 주소 뒤에 #… 를 남기지 않는다
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href^="#"]'); if (!a) return;
+  const id = a.getAttribute("href").slice(1);
+  const el = id ? document.getElementById(id) : null; if (!el) return;
+  e.preventDefault();
+  el.scrollIntoView();
+});
+if (location.hash) {
+  const el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  history.replaceState(null, "", location.pathname + location.search);
+  if (el) addEventListener("load", () => el.scrollIntoView({behavior: "instant"}));
+}
 </script>
 </body>
 </html>
