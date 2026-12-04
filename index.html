@@ -57,9 +57,12 @@ a{color:inherit}
 
 /* hero */
 .hero{position:relative;isolation:isolate;overflow:hidden;border-bottom:1px solid var(--line)}
-.hero .art{position:absolute;inset:0;z-index:-2;background:url(assets/dragon.webp) 70% 38%/cover no-repeat}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(17,17,19,.96) 0%,rgba(17,17,19,.78) 34%,rgba(17,17,19,.12) 70%),linear-gradient(0deg,var(--paper) 0%,rgba(17,17,19,0) 42%)}
-.hero .wrap{display:grid;grid-template-rows:auto auto;gap:clamp(28px,5vw,56px);padding:clamp(56px,9vw,120px) 0 clamp(24px,3vw,36px)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 70% at 78% 40%,rgba(226,80,26,.16),rgba(17,17,19,0) 70%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,4vw,56px) clamp(24px,4vw,56px);align-items:center;padding:clamp(48px,7vw,96px) 0 clamp(24px,3vw,36px)}
+.hero .shelf-wrap{grid-column:1/-1}
+.seal{justify-self:center;width:min(100%,340px)}
+.seal img{width:100%;animation:press .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes press{from{opacity:0;transform:scale(1.05) rotate(-1.5deg)}to{opacity:1;transform:none}}
 .hero h1{font-size:clamp(44px,6.4vw,76px);line-height:.95}
 .hero h1 span{color:var(--ember)}
 .hero .lead{margin-top:16px;max-width:30em;font-size:16px;color:#d9d8d4}
@@ -147,8 +150,8 @@ dialog::backdrop{background:rgba(12,12,14,.94)}
 }
 @media (max-width:700px){
   .games{grid-template-columns:1fr}
-  .hero .art{background-position:62% 30%}
-  .hero::after{background:linear-gradient(0deg,var(--paper) 8%,rgba(17,17,19,.72) 55%,rgba(17,17,19,.35) 100%)}
+  .hero .wrap{grid-template-columns:1fr}
+  .seal{order:-1;justify-self:start;width:min(42%,170px)}
 }
 @media (max-width:520px){
   .nav ul a{padding:8px 7px;font-size:14px}
@@ -158,6 +161,7 @@ dialog::backdrop{background:rgba(12,12,14,.94)}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *{transition:none!important}
+  .seal img{animation:none}
 }
 </style>
 </head>
@@ -181,7 +185,6 @@ dialog::backdrop{background:rgba(12,12,14,.94)}
 
 <main id="top">
   <div class="hero">
-    <div class="art" role="img" aria-label="균열 사이로 용암빛이 번지는 몸에 불타는 날개를 펼친 용 일러스트"></div>
     <div class="wrap">
       <div>
         <h1>RYN<br><span>GAME</span></h1>
@@ -191,7 +194,8 @@ dialog::backdrop{background:rgba(12,12,14,.94)}
           <a class="btn ghost" href="#work">작업 보기</a>
         </div>
       </div>
-      <div>
+      <div class="seal"><img src="assets/logo.png" alt="RYN GAME 로고. 몸을 둥글게 말고 으르렁거리는 검은 용" width="900" height="900"></div>
+      <div class="shelf-wrap">
         <div class="shelf-head"><b>지금 플레이할 수 있는 게임</b><a href="#games">전체 보기</a></div>
         <ul class="shelf" id="shelf"></ul>
       </div>
