@@ -1,0 +1,391 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RYN GAME</title>
+<meta name="description" content="은룡의 게임 개발 공간. 게임 기획과 원화 일러스트 작업, 만들고 있는 게임을 모아 둡니다.">
+<link rel="canonical" href="https://ryngame.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ryngame.com/">
+<meta property="og:title" content="RYN GAME">
+<meta property="og:description" content="은룡의 게임 개발 공간. 원화 일러스트, 게임 기획, 만들고 있는 게임.">
+<meta property="og:image" content="https://ryngame.com/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RYN GAME">
+<meta name="twitter:description" content="은룡의 게임 개발 공간. 원화 일러스트, 게임 기획, 만들고 있는 게임.">
+<meta name="twitter:image" content="https://ryngame.com/assets/og-image.jpg">
+<link rel="icon" href="assets/favicon-light.png" type="image/png" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon-ink.png" type="image/png" media="(prefers-color-scheme: light)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#111113;
+  --mat:#1a1a1e;
+  --ink:#f2f1ee;
+  --ash:#a09fa6;
+  --line:#34343a;
+  --ember:#e2501a;
+  --display:'Black Han Sans','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --body:'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --wrap:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;color-scheme:dark}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+p,figcaption{text-wrap:pretty}
+h1,h2,h3{text-wrap:balance}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ember);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--paper);padding:8px 14px;z-index:20}
+.skip:focus{left:8px}
+.wrap{width:min(var(--wrap),100% - clamp(56px,8vw,120px));margin-inline:auto}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:10;background:rgba(17,17,19,.94);backdrop-filter:blur(6px);border-bottom:2px solid var(--ink)}
+.nav{padding-top:env(safe-area-inset-top,0px)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;min-height:92px;padding:26px 0 16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-size:22px;letter-spacing:.02em}
+.brand img{width:34px;height:34px;object-fit:contain}
+.nav ul{display:flex;gap:6px;list-style:none}
+.nav ul a{display:block;padding:8px 14px;text-decoration:none;font-weight:500;border-radius:2px}
+.nav ul a:hover{background:var(--ink);color:var(--paper)}
+
+/* hero */
+.hero{padding:clamp(40px,7vw,88px) 0 clamp(40px,6vw,80px)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(16px,4vw,56px);align-items:center}
+.hero h1{font-family:var(--display);font-weight:400;font-size:clamp(52px,8.4vw,116px);line-height:.9;letter-spacing:-.01em}
+.hero h1 span{display:block}
+.hero .lead{margin-top:clamp(18px,2.4vw,28px);max-width:30em;font-size:clamp(16px,1.4vw,18px)}
+.hero .lead strong{font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-block;padding:12px 22px;border:2px solid var(--ink);text-decoration:none;font-weight:600;transition:background .15s,color .15s}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn.solid:hover{background:var(--ember);border-color:var(--ember);color:#17161a}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.btn.off{border-style:dashed;color:var(--ash);border-color:var(--ash);cursor:default}
+.seal{justify-self:center;width:min(100%,320px)}
+.seal img{width:100%;animation:press .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes press{from{opacity:0;transform:scale(1.05) rotate(-1.5deg)}to{opacity:1;transform:none}}
+
+/* sections */
+section{padding:clamp(48px,7vw,88px) 0;border-top:2px solid var(--ink);scroll-margin-top:96px}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px 48px;align-items:end;margin-bottom:clamp(28px,4vw,48px)}
+.sec-head h2{font-family:var(--display);font-weight:400;font-size:clamp(30px,4vw,48px);line-height:1.05}
+.sec-head p{color:var(--ash);max-width:36em}
+
+/* gallery */
+.gallery{columns:3 320px;column-gap:20px}
+.gallery figure{break-inside:avoid;margin:0 0 20px;background:var(--mat);border:1px solid var(--line);padding:12px}
+.gallery button{display:block;width:100%;border:0;background:none;padding:0;cursor:zoom-in}
+.gallery img{width:100%;height:auto}
+.gallery figcaption{padding:12px 4px 2px;font-size:15px;font-weight:500}
+
+/* plan */
+.plan{background:var(--mat);border:1px solid var(--line);padding:clamp(22px,3vw,36px);max-width:44em}
+.plan p+p{margin-top:12px}
+.plan .quiet{color:var(--ash);font-size:15px}
+
+/* games */
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.game{background:var(--mat);border:1px solid var(--line);border-left:8px solid var(--ink);padding:clamp(22px,3vw,34px);display:flex;flex-direction:column}
+.game h3{font-family:var(--display);font-weight:400;font-size:clamp(24px,2.6vw,32px);line-height:1.15}
+.game .tag{margin-top:6px;color:var(--ash);font-size:15px}
+.game p{margin-top:16px}
+.game .notice{margin-top:18px;padding:14px 16px;border:1px solid var(--ink);font-size:15px;line-height:1.65}
+.game .notice b{font-weight:600}
+.game .cta{margin-top:auto;padding-top:26px}
+.game.soon{border-left-color:var(--line);border-left-style:solid;align-self:start}
+.game.soon h3{color:var(--ash)}
+
+.assets-note{margin-top:20px;padding:clamp(18px,2.4vw,26px) clamp(20px,3vw,32px);border:1px solid var(--ink);font-size:15px;line-height:1.7}
+.assets-note b{font-weight:600}
+.assets-note p{margin-top:6px}
+
+/* support */
+.support{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px 48px;align-items:start}
+.support h2{font-family:var(--display);font-weight:400;font-size:clamp(30px,4vw,48px);line-height:1.05}
+.support .body p+p{margin-top:12px}
+.support .cta{margin-top:24px}
+.support .btn.pay{background:var(--ember);border-color:var(--ember);color:#17161a}
+.support .btn.pay:hover{background:var(--ink);border-color:var(--ink);color:#17161a}
+.support .small{margin-top:14px;color:var(--ash);font-size:15px}
+
+/* contact */
+.reach{background:var(--mat);border:1px solid var(--line);padding:clamp(22px,3vw,36px);max-width:44em}
+.reach .cta{margin-top:18px}
+
+.acct{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;border:2px solid var(--ink);padding:12px 20px}
+.acct .bank{color:var(--ash);font-weight:500}
+.acct .num{font-size:22px;font-weight:600;letter-spacing:.04em;font-variant-numeric:tabular-nums;word-break:normal}
+
+/* footer */
+footer{border-top:2px solid var(--ink);padding:32px 0 44px;font-size:15px;color:var(--ash)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px}
+footer .links{display:flex;gap:18px}
+footer .links a{color:var(--ink);font-weight:500}
+
+/* lightbox */
+dialog{border:0;background:transparent;max-width:100vw;max-height:100vh;width:100%;height:100%;padding:0;color:#fff}
+dialog::backdrop{background:rgba(23,22,26,.92)}
+.lb{display:grid;grid-template-rows:1fr auto;height:100%;padding:20px;gap:12px}
+.lb .stage{display:flex;align-items:center;justify-content:center;min-height:0}
+.lb img{max-width:100%;max-height:calc(100vh - 120px);object-fit:contain;background:#fff}
+.lb .bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.lb .cap{font-weight:500}
+.lb button{background:#f2f1ee;color:#17161a;border:0;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer}
+.lb button:hover{background:var(--ember);color:#17161a}
+.lb .ctl{display:flex;gap:8px}
+
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr}
+  .seal{order:-1;width:min(46%,190px);justify-self:start}
+  .sec-head,.support{grid-template-columns:1fr}
+  .games{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  .nav ul a{padding:8px 7px;font-size:15px}
+  .brand span{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .seal img{animation:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#top">본문으로 건너뛰기</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="RYN GAME 처음으로">
+      <img src="assets/logo.png" alt="">
+      <span>RYN GAME</span>
+    </a>
+    <nav aria-label="주 메뉴">
+      <ul>
+        <li><a href="#work">작업</a></li>
+        <li><a href="#plan">기획</a></li>
+        <li><a href="#games">게임</a></li>
+        <li><a href="#support">후원</a></li>
+        <li><a href="#contact">문의</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1><span>RYN</span><span>GAME</span></h1>
+        <p class="lead"><strong>은룡</strong>의 게임 개발 공간입니다. 게임디자인을 전공하며 게임 기획과 원화 일러스트를 작업하고, 만든 그림과 만들고 있는 게임을 이곳에 모아 둡니다.</p>
+        <div class="cta">
+          <a class="btn solid" href="#work">작업 보기</a>
+          <a class="btn ghost" href="#games">게임 해 보기</a>
+        </div>
+      </div>
+      <div class="seal">
+        <img src="assets/logo.png" alt="RYN GAME 로고. 몸을 둥글게 말고 으르렁거리는 검은 용" width="900" height="900">
+      </div>
+    </div>
+  </div>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>작업</h2>
+        <p>원화 일러스트와 캐릭터, 크리처 디자인입니다. 그림을 누르면 크게 볼 수 있습니다.</p>
+      </div>
+      <div class="gallery">
+        <figure><button type="button" data-full="assets/boy.webp" data-cap="점프 컷 원화"><img src="assets/boy.webp" loading="lazy" alt="가방을 휘두르며 아래에서 올려다본 각도로 뛰어오르는 교복 차림의 소년"></button><figcaption>점프 컷 원화</figcaption></figure>
+        <figure><button type="button" data-full="assets/lab.webp" data-cap="상황 표현 · 2024"><img src="assets/lab.webp" loading="lazy" alt="무너진 연구소에서 못 박힌 배트를 휘두르며 좀비를 쓰러뜨리는 인물들"></button><figcaption>상황 표현 · 2024</figcaption></figure>
+        <figure><button type="button" data-full="assets/battle.webp" data-cap="상황 표현 · 2025"><img src="assets/battle.webp" loading="lazy" alt="무너진 유적 속에서 촉수 괴물들과 싸우는 인물들"></button><figcaption>상황 표현 · 2025</figcaption></figure>
+        <figure><button type="button" data-full="assets/dragon.webp" data-cap="용 일러스트"><img src="assets/dragon.webp" loading="lazy" alt="균열 사이로 용암빛이 번지는 몸에 불타는 날개를 펼친 용"></button><figcaption>용 일러스트</figcaption></figure>
+        <figure><button type="button" data-full="assets/dragon-sheet.webp" data-cap="용 디자인 시트"><img src="assets/dragon-sheet.webp" loading="lazy" alt="같은 용을 옆, 정면, 위에서 본 네 가지 시점의 디자인 시트"></button><figcaption>용 디자인 시트</figcaption></figure>
+        <figure><button type="button" data-full="assets/char-syringe.webp" data-cap="캐릭터 디자인"><img src="assets/char-syringe.webp" loading="lazy" alt="청록색 조끼에 흰 가운을 두르고 큰 주사기 모양 총을 띄운 캐릭터"></button><figcaption>캐릭터 디자인</figcaption></figure>
+        <figure><button type="button" data-full="assets/char-cape.webp" data-cap="캐릭터 디자인"><img src="assets/char-cape.webp" loading="lazy" alt="찢어진 녹색 망토와 붉은 기계 팔을 한 캐릭터"></button><figcaption>캐릭터 디자인</figcaption></figure>
+        <figure><button type="button" data-full="assets/spine.webp" data-cap="SPINE : RAILBREAK PROTOCOL 타이틀 화면"><img src="assets/spine.webp" loading="lazy" alt="SPINE : RAILBREAK PROTOCOL 타이틀 화면. 총을 든 인물들과 시작, 설정, 종료 버튼"></button><figcaption>SPINE : RAILBREAK PROTOCOL 타이틀 화면</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="plan">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>기획</h2>
+        <p>게임의 시스템과 스토리, 세계관을 설계합니다.</p>
+      </div>
+      <div class="plan">
+        <p>그림을 그리는 것만큼 게임이 어떻게 굴러가는지 짜는 일을 좋아합니다. 만들고 싶은 게임은 먼저 기획서로 정리하고, 직접 플레이해 볼 수 있는 버전까지 가져가는 것을 목표로 합니다.</p>
+        <p class="quiet">공개할 수 있는 기획서를 정리하는 중입니다. 준비되는 대로 이곳에 올립니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="games">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>게임</h2>
+        <p>스토리 선택지 게임부터 탐색 퍼즐까지, 여러 장르의 게임을 만들고 있습니다.</p>
+      </div>
+      <div class="games">
+        <article class="game">
+          <h3>Bookwarden</h3>
+          <div class="tag">웹 게임 · 테스트 버전</div>
+          <p>금서를 추적하는 사서의 기록. 중세 픽셀 도서관 어드벤처입니다. 지금은 튜토리얼부터 1장까지 플레이할 수 있고, 이후 이야기는 업데이트로 이어집니다. 완성본이 아니라서 오류가 있을 수 있습니다.</p>
+          <div class="notice"><b>AI 사용 안내</b><br>게임콘텐츠 융합 전공 수업에서 기획한 작품입니다. 담당 교수님의 지시에 따라 게임 속 이미지에만 AI를 사용했습니다.</div>
+          <div class="cta">
+            <a class="btn solid" href="https://bookwarden.ryngame.com/" target="_blank" rel="noopener">플레이하기</a>
+          </div>
+          <p class="tag" style="margin-top:14px">세이브는 접속한 브라우저에 저장됩니다.</p>
+        </article>
+        <article class="game">
+          <h3>ROTWAKE</h3>
+          <div class="tag">웹 게임 · 테스트 버전</div>
+          <p>봉쇄된 감염 구역에 들어선 각성자가 되어 살아남는 바이오 호러 생존 게임입니다. 크리쳐의 움직임을 관찰해 약점인 중심세포를 찾아내고, 선택마다 위협 확률을 따져 움직입니다.</p>
+          <div class="notice"><b>AI 사용 안내</b><br>원화는 직접 그렸고, 코딩 일부에 AI의 도움을 받았습니다.</div>
+          <div class="cta">
+            <a class="btn solid" href="https://rotwake.ryngame.com/" target="_blank" rel="noopener">플레이하기</a>
+          </div>
+        </article>
+        <article class="game">
+          <h3>CODE : THE INCOMPLETE</h3>
+          <div class="tag">웹 게임 · 테스트 버전</div>
+          <p>감염 실험의 실패작 K-17, 카인의 이야기입니다. 억제제로 감염도를 버티며 선택을 이어 가는 생존 호러이고, 지금은 1장 「붉은 항구」까지 만들었습니다. 신체 변형과 유혈 묘사가 있습니다.</p>
+          <div class="notice"><b>AI 사용 안내</b><br>원화는 직접 그렸고, 코딩 일부에 AI의 도움을 받았습니다.</div>
+          <div class="cta">
+            <a class="btn solid" href="https://code-incomplete.ryngame.com/" target="_blank" rel="noopener">플레이하기</a>
+          </div>
+        </article>
+        <article class="game">
+          <h3>UNDELIVERED</h3>
+          <div class="tag">웹 게임 · 테스트 버전 · 19세 이용가</div>
+          <p>폐업한 배송센터에서 '가장 행복했던 날'을 받으러 간 주인공의 이야기입니다. 행복한 꿈속에서 이질감을 찾아내고 단서를 이어 붙여 진실에 다가가는 드림코어 호러 탐색 퍼즐 어드벤처입니다. 공포와 고어 묘사가 있습니다.</p>
+          <div class="notice"><b>AI 사용 안내</b><br>배경 이미지는 블렌더로 만들고 three.js로 입혔습니다. 코딩 일부에 AI의 도움을 받았습니다.</div>
+          <div class="cta">
+            <a class="btn solid" href="https://undelivered.ryngame.com/" target="_blank" rel="noopener">플레이하기</a>
+          </div>
+        </article>
+      </div>
+      <div class="assets-note">
+        <b>일러스트·도트 안내</b>
+        <p>앞으로 만드는 게임부터는 직접 그린 일러스트나 커미션(외주) 일러스트를 사용할 예정입니다.</p>
+        <p>게임에 쓰이는 도트(픽셀) 이미지는 무료로 배포되는 사이트의 소스를 사용하고 있습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="support">
+    <div class="wrap support">
+      <h2>후원</h2>
+      <div class="body">
+        <p>작업이 마음에 드셨다면 후원으로 응원해 주세요.</p>
+        <p>후원하지 않아도 이곳의 작품과 게임은 모두 그대로 볼 수 있습니다.</p>
+        <div class="cta" id="donate"></div>
+        <p class="small" id="donateNote"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>문의</h2>
+        <p>작업 의뢰, 게임 의견, 오류 제보를 받습니다.</p>
+      </div>
+      <div class="reach">
+        <p>문의는 X(트위터)로 보내 주세요.</p>
+        <div class="cta">
+          <a class="btn solid" id="xBtn" href="https://x.com/ryngmdev" target="_blank" rel="noopener">@ryngmdev</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>RYN GAME · 은룡<br>AI 사용 여부는 작품별로 표기합니다.</div>
+    <div class="links" id="contactLinks"></div>
+  </div>
+</footer>
+
+<dialog id="lb" aria-label="작품 크게 보기">
+  <div class="lb">
+    <div class="stage"><img id="lbImg" alt=""></div>
+    <div class="bar">
+      <span class="cap" id="lbCap"></span>
+      <span class="ctl">
+        <button type="button" id="lbPrev">이전</button>
+        <button type="button" id="lbNext">다음</button>
+        <button type="button" id="lbClose">닫기</button>
+      </span>
+    </div>
+  </div>
+</dialog>
+
+<script>
+/* 여기만 고치면 됩니다. 비워 두면 해당 버튼은 '준비 중'으로 보입니다. */
+const LINKS = {
+  account: { bank: "카카오뱅크", number: "3333-28-5285040" },
+  donate: "",   // 송금 링크가 따로 생기면 넣으세요. 비워 두면 계좌 안내만 보입니다.
+  x: "https://x.com/ryngmdev",
+  mail: ""      // 예: "아이디@gmail.com"
+};
+
+(function(){
+  var d = document.getElementById('donate'), n = document.getElementById('donateNote');
+  if (LINKS.account) {
+    d.innerHTML = '<div class="acct"><span class="bank"></span><strong class="num"></strong></div><button type="button" class="btn solid" id="copyAcct">계좌번호 복사</button>';
+    d.querySelector('.bank').textContent = LINKS.account.bank;
+    d.querySelector('.num').textContent = LINKS.account.number;
+    var cb = document.getElementById('copyAcct');
+    cb.addEventListener('click', function(){
+      var done = function(){ cb.textContent = '복사했습니다'; setTimeout(function(){ cb.textContent = '계좌번호 복사'; }, 2000); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(LINKS.account.number).then(done, function(){ cb.textContent = '번호를 직접 선택해 복사해 주세요'; });
+      } else { cb.textContent = '번호를 직접 선택해 복사해 주세요'; }
+    });
+    n.textContent = '후원은 계좌 이체로 받고 있습니다.';
+  } else if (LINKS.donate) {
+    d.innerHTML = '<a class="btn pay" target="_blank" rel="noopener"></a>';
+    var a = d.firstChild; a.href = LINKS.donate; a.textContent = '후원하기';
+  } else {
+    d.innerHTML = '<span class="btn off">후원 준비 중</span>';
+    n.textContent = '후원 방법이 정해지면 이곳에 안내합니다.';
+  }
+  var c = document.getElementById('contactLinks'), html = '';
+  if (LINKS.x) html += '<a href="' + LINKS.x + '" target="_blank" rel="noopener">X @ryngmdev</a>';
+  if (LINKS.mail) html += '<a href="mailto:' + LINKS.mail + '">메일</a>';
+  c.innerHTML = html;
+
+  var btns = Array.prototype.slice.call(document.querySelectorAll('.gallery button'));
+  var lb = document.getElementById('lb'), img = document.getElementById('lbImg'), cap = document.getElementById('lbCap');
+  var cur = 0;
+  function show(i){
+    cur = (i + btns.length) % btns.length;
+    var b = btns[cur];
+    img.src = b.dataset.full;
+    img.alt = b.querySelector('img').alt;
+    cap.textContent = b.dataset.cap;
+  }
+  btns.forEach(function(b, i){ b.addEventListener('click', function(){ show(i); lb.showModal(); }); });
+  document.getElementById('lbPrev').onclick = function(){ show(cur - 1); };
+  document.getElementById('lbNext').onclick = function(){ show(cur + 1); };
+  document.getElementById('lbClose').onclick = function(){ lb.close(); };
+  lb.addEventListener('click', function(e){ if (e.target === lb || e.target.classList.contains('stage') || e.target.classList.contains('lb')) lb.close(); });
+  lb.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+})();
+</script>
+</body>
+</html>
+
+</body></html>
