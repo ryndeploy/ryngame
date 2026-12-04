@@ -308,6 +308,7 @@ const GAMES = [
     text:"폐업한 배송센터에서 '가장 행복했던 날'을 받으러 간 주인공의 이야기입니다. 행복한 꿈속에서 이질감을 찾아내고 단서를 이어 붙여 진실에 다가가는 드림코어 호러 탐색 퍼즐 어드벤처입니다.",
     ai:"배경 이미지는 블렌더로 만들고 three.js로 입혔습니다. 코딩 일부에 AI의 도움을 받았습니다." }
 ];
+const V = "20261204b";
 const SIZE = {"char-fps":[1450,2000],"char-ribbon":[1450,2000],"char-soldier":[1674,2309],"char-cape":[1517,2092],"char-syringe":[1309,1806],"dragon":[1800,1725],"dragon-sheet":[2000,1917],"bg-underpass":[2000,667],"boy":[1542,1142],"lab":[1800,1333],"battle":[1800,1333],"concert":[2000,1481],"spine":[1800,1108]};
 const TABS = [["all","전체"],["char","캐릭터 디자인"],["creature","크리처 디자인"],["bg","배경"],["illust","일러스트"],["screen","게임 화면"]];
 const WORKS = [
@@ -355,7 +356,7 @@ document.getElementById("tabs").innerHTML = TABS.map(([k,n]) => {
   return `<button type="button" role="tab" data-k="${k}" aria-selected="${k==="all"}">${esc(n)} <span>${c}</span></button>`;
 }).join("");
 document.getElementById("gallery").innerHTML = WORKS.map(([f,k,cap,alt,award,wide]) =>
-  `<figure data-k="${k}"${wide?' class="wide"':''}>${award?'<span class="award">수상작</span>':''}<button type="button" data-full="assets/${f}.webp" data-cap="${esc(cap)}"><img src="assets/${f}.webp" loading="lazy" alt="${esc(alt)}" width="${SIZE[f][0]}" height="${SIZE[f][1]}"></button><figcaption>${esc(cap)}</figcaption></figure>`).join("");
+  `<figure data-k="${k}"${wide?' class="wide"':''}>${award?'<span class="award">수상작</span>':''}<button type="button" data-full="assets/${f}.webp?v=${V}" data-cap="${esc(cap)}"><img src="assets/${f}.webp?v=${V}" loading="lazy" alt="${esc(alt)}" width="${SIZE[f][0]}" height="${SIZE[f][1]}"></button><figcaption>${esc(cap)}</figcaption></figure>`).join("");
 
 const cb = document.getElementById("copyAcct");
 cb.addEventListener("click", () => {
