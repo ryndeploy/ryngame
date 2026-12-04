@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>공지 · RYN GAME</title>
+<meta name="description" content="RYN GAME의 게임 업데이트, 점검, 사이트 소식입니다.">
+<link rel="canonical" href="https://ryngame.com/notice/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ryngame.com/notice/">
+<meta property="og:title" content="공지 · RYN GAME">
+<meta property="og:description" content="RYN GAME의 게임 업데이트, 점검, 사이트 소식입니다.">
+<meta property="og:image" content="https://ryngame.com/assets/og-image.jpg">
+<link rel="icon" href="../assets/favicon-light.png" type="image/png" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon-ink.png" type="image/png" media="(prefers-color-scheme: light)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --paper:#111113;--mat:#1a1a1e;--mat2:#222227;--ink:#f2f1ee;--ash:#a09fa6;--line:#2f2f35;--ember:#191970;--ember-hi:#5b6fd8;
+  --display:'Black Han Sans','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --body:'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15.5px;line-height:1.7;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word;min-height:100vh;display:flex;flex-direction:column}
+h1,h2{text-wrap:balance;font-family:var(--display);font-weight:400;letter-spacing:-.01em}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ember-hi);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--paper);padding:8px 14px;z-index:30}
+.skip:focus{left:8px}
+.wrap{width:min(860px,100% - max(32px,6vw));margin-inline:auto}
+.nav .wrap{width:min(1200px,100% - max(32px,6vw))}
+
+.nav{position:sticky;top:0;z-index:20;background:rgba(17,17,19,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;font-family:var(--display);font-size:19px}
+.brand img{width:28px;height:28px;object-fit:contain}
+.nav ul{display:flex;flex-wrap:wrap;gap:2px;list-style:none}
+.nav ul a{display:block;padding:8px 12px;text-decoration:none;font-size:15px;font-weight:500;color:var(--ash);border-radius:4px}
+.nav ul a:hover{color:var(--ink);background:var(--mat2)}
+.nav ul a[aria-current="page"]{color:var(--ink);background:var(--mat2)}
+
+main{flex:1;padding:clamp(40px,6vw,72px) 0}
+.head h1{font-size:clamp(34px,4.4vw,48px);line-height:1}
+.head p{margin-top:10px;color:var(--ash);font-size:15px}
+
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:clamp(22px,3vw,30px) 0 14px}
+.filters button{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--mat);color:var(--ash);font:inherit;font-size:14px;font-weight:500;cursor:pointer}
+.filters button:hover{color:var(--ink);border-color:var(--ash)}
+.filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+
+.list{list-style:none;border:1px solid var(--line);border-radius:6px;background:var(--mat);overflow:hidden}
+.list li+li{border-top:1px solid var(--line)}
+.list details summary{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 14px;padding:16px clamp(16px,2.4vw,24px);cursor:pointer;list-style:none}
+.list details summary::-webkit-details-marker{display:none}
+.list details summary:hover{background:var(--mat2)}
+.list details[open] summary{background:var(--mat2)}
+.tag{padding:2px 9px;border-radius:3px;font-size:12.5px;font-weight:600;white-space:nowrap;border:1px solid var(--line);color:var(--ash)}
+.tag.update{background:var(--ember);border-color:var(--ember-hi);color:#fff}
+.tag.check{border-color:rgba(226,80,26,.6);color:#f08a60}
+.title{font-weight:600;font-size:16px}
+.date{color:var(--ash);font-size:13.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.body{padding:4px clamp(16px,2.4vw,24px) 20px;color:#d9d8d4}
+.body p+p{margin-top:8px}
+.empty{padding:28px;color:var(--ash);text-align:center}
+
+footer{padding:28px 0 calc(36px + env(safe-area-inset-bottom,0px));font-size:14px;color:var(--ash);border-top:1px solid var(--line)}
+footer .wrap{width:min(1200px,100% - max(32px,6vw));display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px}
+footer a{color:var(--ink);font-weight:500}
+
+@media (max-width:520px){
+  .nav ul a{padding:8px 7px;font-size:14px}
+  .brand span{display:none}
+  .list details summary{grid-template-columns:auto 1fr}
+  .list .title{grid-column:1/-1;grid-row:2}
+  .list .date{justify-self:end}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#notices">본문으로 건너뛰기</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="RYN GAME 처음으로"><img src="../assets/logo.png" alt=""><span>RYN GAME</span></a>
+    <nav aria-label="주 메뉴">
+      <ul>
+        <li><a href="../#games">게임</a></li>
+        <li><a href="../#work">작업</a></li>
+        <li><a href="../#plan">기획</a></li>
+        <li><a href="../#support">후원</a></li>
+        <li><a href="./" aria-current="page">공지</a></li>
+        <li><a href="../#contact">문의</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="head">
+      <h1>공지</h1>
+      <p>게임 업데이트, 점검, 사이트 소식을 올립니다.</p>
+    </div>
+    <div class="filters" id="filters" aria-label="공지 분류"></div>
+    <ul class="list" id="notices" tabindex="-1"></ul>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>RYN GAME · 은룡</div>
+    <div><a href="https://x.com/ryngmdev" target="_blank" rel="noopener">X @ryngmdev</a></div>
+  </div>
+</footer>
+
+<script src="../notices.js"></script>
+<script>
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const N = (window.NOTICES || []).slice().sort((a, b) => b.date.localeCompare(a.date));
+const CLS = {"업데이트":"update", "점검":"check"};
+const TAGS = ["전체", ...new Set(N.map(n => n.tag))];
+const fmt = d => d.replaceAll("-", ".");
+const filters = document.getElementById("filters");
+const list = document.getElementById("notices");
+filters.innerHTML = TAGS.map((t, i) => `<button type="button" aria-pressed="${i === 0}" data-t="${esc(t)}">${esc(t)}</button>`).join("");
+const render = t => {
+  const rows = N.filter(n => t === "전체" || n.tag === t);
+  list.innerHTML = rows.length ? rows.map((n, i) => `<li><details${i === 0 ? " open" : ""}>
+    <summary><span class="tag ${CLS[n.tag] || ""}">${esc(n.tag)}</span><span class="title">${esc(n.title)}</span><time class="date" datetime="${esc(n.date)}">${fmt(esc(n.date))}</time></summary>
+    <div class="body">${n.body.map(p => `<p>${esc(p)}</p>`).join("")}</div>
+  </details></li>`).join("") : `<li class="empty">아직 올라온 공지가 없습니다.</li>`;
+};
+filters.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  filters.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  render(b.dataset.t);
+});
+render("전체");
+</script>
+</body>
