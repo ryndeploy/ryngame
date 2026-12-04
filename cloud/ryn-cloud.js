@@ -151,9 +151,9 @@
       </section>
       <section id="vAsk" class="hide">
         <h2>어느 세이브를 쓸까요?</h2>
-        <p>이 기기의 세이브와 계정에 저장된 세이브가 다릅니다. 고르지 않은 쪽은 덮어쓰여 사라집니다.</p>
+        <p>로그인하기 전에 이 브라우저에서 하던 세이브가 계정의 세이브와 다릅니다. 고르지 않은 쪽은 덮어쓰여 사라집니다.</p>
         <div class="col choice">
-          <button id="bUseLocal" type="button">이 기기의 세이브 쓰기<small id="tLocal"></small></button>
+          <button id="bUseLocal" type="button">이 브라우저에서 하던 세이브 쓰기<small id="tLocal"></small></button>
           <button id="bUseCloud" type="button">계정의 세이브 쓰기<small id="tCloud"></small></button>
         </div>
       </section>
@@ -299,7 +299,7 @@
     lock(true); say("msgOut", "로그인 중…");
     const { error } = await sb.auth.signInWithPassword(c);
     lock(false);
-    if (error) say("msgOut", KO(error.message), true); else { say("msgOut", ""); $("pw").value = ""; }
+    if (error) say("msgOut", KO(error.message), true); else { say("msgOut", ""); $("pw").value = ""; if (!asking) close(); }
   };
   $("bUp").onclick = async () => {
     if (!sb) return;
@@ -310,7 +310,7 @@
     if (error) return say("msgOut", KO(error.message), true);
     $("pw").value = "";
     if (!data.session) say("msgOut", "가입 확인 메일을 보냈습니다. 메일의 링크를 누르면 로그인됩니다.");
-    else say("msgOut", "");
+    else { say("msgOut", ""); if (!asking) close(); }
   };
   $("bNow").onclick = () => { clearTimeout(timer); say("msgIn", ""); upload(); };
   $("bOut").onclick = async () => {
