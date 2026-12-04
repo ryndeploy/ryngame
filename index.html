@@ -128,6 +128,7 @@ section{padding:clamp(44px,6vw,80px) 0;border-bottom:1px solid var(--line);scrol
 .gallery figcaption{padding:8px 10px;font-size:13.5px;color:var(--ash)}
 
 /* plan + support + contact */
+.gallery.row4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .panel{background:var(--mat);border:1px solid var(--line);border-radius:6px;padding:clamp(20px,2.4vw,28px);display:flex;flex-direction:column;scroll-margin-top:72px}
 .panel h2{font-size:26px;line-height:1.1;margin-bottom:12px}
@@ -165,7 +166,7 @@ dialog::backdrop{background:rgba(12,12,14,.94)}
 @media (max-width:520px){
   .nav ul a{padding:8px 7px;font-size:14px}
   .brand span{display:none}
-  .gallery{--gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gallery,.gallery.row4{--gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -308,9 +309,9 @@ const GAMES = [
     text:"폐업한 배송센터에서 '가장 행복했던 날'을 받으러 간 주인공의 이야기입니다. 행복한 꿈속에서 이질감을 찾아내고 단서를 이어 붙여 진실에 다가가는 드림코어 호러 탐색 퍼즐 어드벤처입니다.",
     ai:"배경 이미지는 블렌더로 만들고 three.js로 입혔습니다. 코딩 일부에 AI의 도움을 받았습니다." }
 ];
-const V = "20261204b";
+const V = "20261204c";
 const SIZE = {"char-fps":[1450,2000],"char-ribbon":[1450,2000],"char-soldier":[1674,2309],"char-cape":[1517,2092],"char-syringe":[1309,1806],"dragon":[1800,1725],"dragon-sheet":[2000,1917],"bg-underpass":[2000,667],"boy":[1542,1142],"lab":[1800,1333],"battle":[1800,1333],"concert":[2000,1481],"spine":[1800,1108]};
-const TABS = [["all","전체"],["char","캐릭터 디자인"],["creature","크리처 디자인"],["bg","배경"],["illust","일러스트"],["screen","게임 화면"]];
+const TABS = [["all","전체"],["char","캐릭터 디자인"],["creature","크리처 디자인"],["bg","배경"],["illust","아날로그"],["screen","게임 화면"]];
 const WORKS = [
   ["char-fps","char","캐릭터 디자인","파란 머리에 고글을 올리고 총을 든 FPS 캐릭터와 총기 디자인 메모"],
   ["char-ribbon","char","캐릭터 디자인","흰 머리에 보라색 옷을 입고 리본처럼 감긴 거대한 팔을 띄운 캐릭터"],
@@ -376,6 +377,7 @@ document.getElementById("tabs").addEventListener("click", e => {
   const k = t.dataset.k;
   document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-selected", b === t));
   document.querySelectorAll(".gallery figure").forEach(f => { f.hidden = !(k === "all" || f.dataset.k === k); });
+  gal.classList.toggle("row4", k === "illust");
   btns = [...document.querySelectorAll(".gallery figure:not([hidden]) button")];
   layout();
 });
