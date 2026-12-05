@@ -161,6 +161,42 @@ dialog::backdrop{background:rgba(12,12,14,.94)}
 .lb button{min-height:44px;background:#f2f1ee;color:#17161a;border:0;padding:0 16px;font:inherit;font-weight:600;cursor:pointer;border-radius:3px}
 .lb button:hover{background:var(--ember);color:#fff}
 
+/* account (로그인 창) */
+.acct-bar{display:flex;justify-content:flex-end;margin:-6px 0 18px}
+.acct-open{min-height:42px;padding:0 18px;border:1.5px solid var(--ink);border-radius:3px;background:none;color:var(--ink);font:inherit;font-weight:600;font-size:14.5px;cursor:pointer;transition:background .15s,color .15s}
+.acct-open:hover{background:var(--ink);color:var(--paper)}
+#acct{inset:0;width:min(400px,calc(100% - 32px));height:fit-content;max-height:calc(100vh - 32px);margin:auto;padding:0;background:var(--mat);color:var(--ink);border:1px solid var(--line);border-radius:8px}
+#acct::backdrop{background:rgba(8,8,10,.72)}
+#acct section{padding:0;border:0;scroll-margin:0}
+.acct-box{position:relative;padding:26px 24px}
+.acct-box h3{font-family:var(--display);font-weight:400;font-size:24px;line-height:1.2;margin-bottom:8px}
+.acct-box p{color:var(--ash);font-size:14px;line-height:1.6}
+.acct-box [hidden]{display:none!important}
+.acct-x{position:absolute;top:8px;right:10px;min-width:44px;min-height:44px;border:0;background:none;color:var(--ash);font-size:26px;line-height:1;cursor:pointer}
+.acct-x:hover{color:var(--ink)}
+.acct-form{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.acct-form label{display:flex;flex-direction:column;gap:4px;font-size:13.5px;color:var(--ash)}
+.acct-form input{min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:3px;background:var(--paper);color:var(--ink);font:inherit;font-size:15px}
+.acct-form input:focus{outline:2px solid var(--ember-hi);outline-offset:1px}
+.acct-box button{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:3px;background:var(--mat2);color:var(--ink);font:inherit;font-weight:600;font-size:14.5px;cursor:pointer}
+.acct-box button:hover{border-color:var(--ash)}
+.acct-box button:disabled{opacity:.5;cursor:default}
+.acct-box .acct-main{background:var(--ember);border-color:var(--ember-hi);color:#fff}
+.acct-box .acct-main:hover{border-color:#fff}
+.acct-links{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;margin-top:14px}
+.acct-links button{min-height:36px;padding:0 2px;border:0;background:none;color:var(--ash);font-weight:500;font-size:13.5px;text-decoration:underline}
+.acct-links button:hover{color:var(--ink)}
+.acct-msg{min-height:1.4em;margin-top:10px;font-size:13.5px;color:#9fb0ff}
+.acct-msg.err{color:#f08a60}
+.acct-code{margin-top:14px;padding:14px;border:1px dashed var(--ember-hi);border-radius:3px;background:var(--paper);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:19px;font-weight:600;letter-spacing:.06em;text-align:center;user-select:all;-webkit-user-select:all}
+.acct-who b{color:var(--ink)}
+.acct-games{list-style:none;margin-top:14px;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.acct-games li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:12px 14px;background:var(--paper)}
+.acct-games li+li{border-top:1px solid var(--line)}
+.acct-games b{font-weight:600;font-size:14.5px}
+.acct-games small{grid-column:1;color:var(--ash);font-size:12.5px}
+.acct-games a{grid-row:1/3;grid-column:2;color:var(--ink);font-size:13.5px;font-weight:600}
+
 @media (max-width:900px){
   .shelf{grid-template-columns:repeat(2,minmax(0,1fr))}
   .trio{grid-template-columns:1fr}
@@ -227,6 +263,7 @@ dialog::backdrop{background:rgba(12,12,14,.94)}
         <h2>게임</h2>
         <p>스토리 선택지 게임부터 탐색 퍼즐까지, 여러 장르의 게임을 만들고 있습니다. 모두 브라우저에서 바로 플레이할 수 있는 테스트 버전입니다.</p>
       </div>
+      <div class="acct-bar"><button class="acct-open" id="acctBtn" type="button" aria-haspopup="dialog">로그인</button></div>
       <div class="games" id="gameList"></div>
       <div class="assets-note">
         <b>일러스트·도트 안내</b><br>
@@ -275,6 +312,67 @@ dialog::backdrop{background:rgba(12,12,14,.94)}
   </div>
 </footer>
 
+<dialog id="acct" aria-labelledby="acctTtl">
+  <div class="acct-box">
+    <button class="acct-x" id="acctX" type="button" aria-label="닫기">×</button>
+
+    <section id="vLogin">
+      <h3 id="acctTtl">로그인</h3>
+      <form id="fLogin" class="acct-form" novalidate>
+        <label>아이디<input id="lId" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="영문 소문자·숫자·_ 4~20자"></label>
+        <label>비밀번호<input id="lPw" type="password" autocomplete="current-password" placeholder="6자 이상"></label>
+        <button class="acct-main" type="submit">로그인</button>
+      </form>
+      <p class="acct-msg" id="mLogin" role="status"></p>
+      <div class="acct-links"><button type="button" data-go="vSignup">계정이 없으신가요? 회원가입</button><button type="button" data-go="vReset">비밀번호를 잊으셨나요?</button></div>
+    </section>
+
+    <section id="vSignup" hidden>
+      <h3>회원가입</h3>
+      <p>아이디와 비밀번호를 정하면 계정이 만들어집니다. 가입이 끝나면 복구 코드를 한 번 보여 드립니다.</p>
+      <form id="fSignup" class="acct-form" novalidate>
+        <label>아이디<input id="sId" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="영문 소문자·숫자·_ 4~20자"></label>
+        <label>비밀번호<input id="sPw" type="password" autocomplete="new-password" placeholder="6자 이상"></label>
+        <button class="acct-main" type="submit">가입하기</button>
+      </form>
+      <p class="acct-msg" id="mSignup" role="status"></p>
+      <div class="acct-links"><button type="button" data-go="vLogin">로그인으로 돌아가기</button></div>
+    </section>
+
+    <section id="vCode" hidden>
+      <h3>복구 코드</h3>
+      <p id="codeLead"></p>
+      <div class="acct-code" id="codeTxt"></div>
+      <div class="acct-form"><button type="button" id="bCopy">코드 복사</button><button class="acct-main" type="button" id="bAck">적어 뒀습니다</button></div>
+      <p class="acct-msg" id="mCode" role="status"></p>
+    </section>
+
+    <section id="vReset" hidden>
+      <h3>비밀번호 찾기</h3>
+      <p>아이디와 가입할 때 받은 복구 코드를 넣고, 새 비밀번호를 정해 주세요.</p>
+      <form id="fReset" class="acct-form" novalidate>
+        <label>아이디<input id="rId" type="text" autocomplete="username" autocapitalize="none" spellcheck="false"></label>
+        <label>복구 코드<input id="rCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX"></label>
+        <label>새 비밀번호<input id="rPw" type="password" autocomplete="new-password" placeholder="6자 이상"></label>
+        <button class="acct-main" type="submit">비밀번호 바꾸기</button>
+      </form>
+      <p class="acct-msg" id="mReset" role="status"></p>
+      <div class="acct-links"><button type="button" data-go="vLogin">로그인으로 돌아가기</button></div>
+    </section>
+
+    <section id="vAccount" hidden>
+      <h3>계정</h3>
+      <p class="acct-who">아이디 <b id="aName"></b></p>
+      <ul class="acct-games" id="aGames"></ul>
+      <div class="acct-form">
+        <button type="button" id="bNewCode">복구 코드 새로 받기</button>
+        <button type="button" id="bOut">로그아웃</button>
+      </div>
+      <p class="acct-msg" id="mAcct" role="status"></p>
+    </section>
+  </div>
+</dialog>
+
 <dialog id="lb" aria-label="작품 크게 보기">
   <div class="lb">
     <div class="stage"><img id="lbImg" alt=""></div>
@@ -290,6 +388,7 @@ dialog::backdrop{background:rgba(12,12,14,.94)}
 </dialog>
 
 <script src="notices.js"></script>
+<script src="cloud/ryn-cloud.js"></script>
 <script>
 {
 const GAMES = [
@@ -437,6 +536,149 @@ if (latest) {
   nb.querySelector(".t").textContent = latest.title;
   nb.querySelector(".d").textContent = latest.date.replaceAll("-", ".");
   nb.hidden = false;
+}
+</script>
+<script>
+{
+/* 로그인 창: 실제 계정 기능은 cloud/ryn-cloud.js의 window.RYN_ACCOUNT를 씁니다 */
+const A = window.RYN_ACCOUNT;
+const $ = id => document.getElementById(id);
+const dlg = $("acct"), btn = $("acctBtn");
+const SECTIONS = ["vLogin", "vSignup", "vCode", "vReset", "vAccount"];
+const MSGS = ["mLogin", "mSignup", "mCode", "mReset", "mAcct"];
+const GAMES_ACC = [
+  { id: "bookwarden", title: "Bookwarden", url: "https://bookwarden.ryngame.com/" },
+  { id: "rotwake", title: "ROTWAKE", url: "https://rotwake.ryngame.com/" },
+  { id: "code-incomplete", title: "CODE : THE INCOMPLETE", url: "https://code-incomplete.ryngame.com/" },
+  { id: "undelivered", title: "UNDELIVERED", url: "https://undelivered.ryngame.com/" }
+];
+let mustAck = false, pending = null;
+
+const show = id => SECTIONS.forEach(s => { $(s).hidden = s !== id; });
+const say = (id, t, err) => { const m = $(id); m.textContent = t || ""; m.classList.toggle("err", !!err); };
+const clearMsgs = () => MSGS.forEach(m => say(m, ""));
+const busy = (form, on) => form.querySelectorAll("button,input").forEach(x => { x.disabled = on; });
+const fmt = t => {
+  const d = new Date(t); if (!t || isNaN(d)) return "알 수 없음";
+  const p = n => String(n).padStart(2, "0");
+  return `${d.getFullYear()}.${p(d.getMonth() + 1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+};
+const closeDlg = () => { if (!mustAck && dlg.open) dlg.close(); };
+
+async function renderAccount() {
+  const u = A.user();
+  $("aName").textContent = u && u.email ? u.email.replace(/@id\.ryngame\.com$/, "") : "";
+  const list = await A.saves();
+  $("aGames").innerHTML = list === null
+    ? `<li><small>세이브 정보를 불러오지 못했습니다.</small></li>`
+    : GAMES_ACC.map(g => {
+        const s = list.find(x => x.game === g.id);
+        return `<li><b>${g.title}</b><small>${s ? "계정에 저장된 세이브 있음 · 마지막 저장 " + fmt(s.updated_at) : "계정에 저장된 세이브 없음"}</small><a href="${g.url}" target="_blank" rel="noopener">플레이하기</a></li>`;
+      }).join("");
+}
+
+async function refresh() {
+  const u = A.user();
+  btn.textContent = u ? "계정" : "로그인";
+  if (!dlg.open || mustAck) return;
+  if (!u) { show("vLogin"); return; }
+  show("vAccount");
+  await renderAccount();
+}
+A.onChange(() => refresh());
+
+function openDlg(view) {
+  clearMsgs();
+  show(view || (A.user() ? "vAccount" : "vLogin"));
+  if (!dlg.open) dlg.showModal();
+  if (view === "vAccount" || (!view && A.user())) renderAccount();
+  const first = $(view || (A.user() ? "vAccount" : "vLogin")).querySelector("input,button");
+  if (first) first.focus();
+}
+btn.onclick = () => openDlg();
+$("acctX").onclick = closeDlg;
+dlg.addEventListener("cancel", e => { if (mustAck) e.preventDefault(); });
+dlg.addEventListener("click", e => { if (e.target === dlg) closeDlg(); });
+document.querySelectorAll("#acct [data-go]").forEach(b => b.addEventListener("click", () => { clearMsgs(); show(b.dataset.go); }));
+
+/* 로그인 */
+$("fLogin").addEventListener("submit", async e => {
+  e.preventDefault();
+  const id = $("lId").value.trim().toLowerCase(), pw = $("lPw").value;
+  if (!id || !pw) return say("mLogin", "아이디와 비밀번호를 넣어 주세요.", true);
+  busy($("fLogin"), true); say("mLogin", "로그인 중…");
+  const msg = await A.signIn(id, pw);
+  busy($("fLogin"), false);
+  if (msg) return say("mLogin", msg, true);
+  $("lPw").value = ""; say("mLogin", "");
+});
+
+/* 회원가입: 가입 → 복구 코드 한 번 보여 주기 → 적어 뒀습니다 */
+$("fSignup").addEventListener("submit", async e => {
+  e.preventDefault();
+  const id = $("sId").value.trim().toLowerCase(), pw = $("sPw").value;
+  mustAck = true;
+  busy($("fSignup"), true); say("mSignup", "가입 중…");
+  const r = await A.signUp(id, pw);
+  busy($("fSignup"), false);
+  if (r.msg) { mustAck = false; return say("mSignup", r.msg, true); }
+  $("sPw").value = "";
+  if (!r.signedIn) { mustAck = false; show("vLogin"); return say("mLogin", "가입은 됐습니다. 아이디와 비밀번호로 로그인해 주세요.", false); }
+  const c = await A.newCode();
+  if (c.msg) { mustAck = false; return say("mSignup", "가입은 됐지만 복구 코드를 받지 못했습니다. 로그인한 뒤 「복구 코드 새로 받기」를 눌러 주세요.", true); }
+  showCode(c.code, "가입을 마쳤습니다. 비밀번호를 잊었을 때 이 코드가 있어야 찾을 수 있습니다. 지금 한 번만 보여 드리니 따로 적어 두세요.");
+});
+
+function showCode(code, lead) {
+  mustAck = true;
+  $("codeTxt").textContent = code; $("codeLead").textContent = lead;
+  say("mCode", "");
+  show("vCode");
+  if (!dlg.open) dlg.showModal();
+}
+$("bCopy").onclick = () => {
+  const t = $("codeTxt").textContent;
+  (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(
+    () => say("mCode", "복사했습니다. 메모장 같은 곳에 붙여넣어 두세요."),
+    () => say("mCode", "복사가 되지 않습니다. 코드를 직접 적어 두세요.", true));
+};
+$("bAck").onclick = async () => {
+  if (pending) {
+    const p = pending; pending = null;
+    $("bAck").disabled = true;
+    const msg = await A.signIn(p.id, p.pw);
+    $("bAck").disabled = false;
+    if (msg) { mustAck = false; show("vLogin"); return say("mLogin", msg, true); }
+  }
+  mustAck = false;
+  await refresh();
+};
+
+/* 비밀번호 찾기: 아이디 + 복구 코드 + 새 비밀번호 → 새 복구 코드 → 적어 뒀습니다 → 로그인 */
+$("fReset").addEventListener("submit", async e => {
+  e.preventDefault();
+  const id = $("rId").value.trim().toLowerCase(), code = $("rCode").value.trim(), pw = $("rPw").value;
+  if (!id || !code) return say("mReset", "아이디와 복구 코드를 넣어 주세요.", true);
+  busy($("fReset"), true); say("mReset", "확인 중…");
+  const r = await A.resetWithCode(id, code, pw);
+  busy($("fReset"), false);
+  if (r.msg) return say("mReset", r.msg, true);
+  $("rCode").value = ""; $("rPw").value = "";
+  pending = { id, pw };
+  showCode(r.code, "비밀번호를 바꿨습니다. 예전 복구 코드는 이제 쓸 수 없으니, 아래 새 코드를 따로 적어 두세요. 「적어 뒀습니다」를 누르면 로그인됩니다.");
+});
+
+/* 계정 화면 */
+$("bNewCode").onclick = async () => {
+  say("mAcct", "");
+  const r = await A.newCode();
+  if (r.msg) return say("mAcct", r.msg, true);
+  showCode(r.code, "새 복구 코드입니다. 예전 코드는 이제 쓸 수 없습니다. 따로 적어 두세요.");
+};
+$("bOut").onclick = async () => {
+  await A.signOut();
+  say("mAcct", "");
+};
 }
 </script>
 </body>
