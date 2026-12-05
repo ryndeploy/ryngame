@@ -106,6 +106,7 @@ footer a{color:var(--ink);font-weight:500}
 .sug-list{list-style:none;margin-top:10px;border:1px solid var(--line);border-radius:4px;background:var(--paper);overflow:hidden}
 .sug-list li{padding:14px 16px}
 .sug-list li+li{border-top:1px solid var(--line)}
+.sug-list .sg{display:inline-block;margin-bottom:6px;padding:1px 8px;border:1px solid var(--ember-hi);border-radius:3px;font-size:12px;color:#9fb0ff}
 .sug-list .sb{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
 .sug-list .sd{margin-top:4px;font-size:12.5px;color:var(--ash)}
 .sug-list .sr{margin-top:10px;padding:10px 12px;border-left:3px solid var(--ember-hi);background:var(--mat2);white-space:pre-wrap;overflow-wrap:anywhere;font-size:14.5px}
@@ -143,9 +144,9 @@ footer a{color:var(--ink);font-weight:500}
     <h2 class="faq-h">자주 묻는 질문</h2>
     <ul class="list" id="faq" style="margin-top:14px"></ul>
 
-    <section class="contact-box" id="contact">
-      <h2>건의함 · 문의</h2>
-      <p>건의는 로그인한 뒤 보낼 수 있습니다. 답은 아래 「내 건의」에 달립니다.</p>
+    <section class="contact-box" id="suggest">
+      <h2>건의함</h2>
+      <p>게임에 바라는 기능, 불편했던 점을 적어 주세요. 건의는 로그인한 뒤 보낼 수 있고, 답은 아래 「내 건의」에 달립니다.</p>
 
       <div id="gateOut" hidden>
         <div class="acct-row"><a class="contact-btn" href="../#games">로그인하러 가기</a></div>
@@ -154,6 +155,14 @@ footer a{color:var(--ink);font-weight:500}
 
       <div id="gateIn" hidden>
         <form id="fSug" novalidate>
+          <label class="sug-label" for="sGame">어느 게임인가요?</label>
+          <select id="sGame">
+            <option value="site">사이트 전체</option>
+            <option value="bookwarden">Bookwarden</option>
+            <option value="rotwake">ROTWAKE</option>
+            <option value="code-incomplete">CODE : THE INCOMPLETE</option>
+            <option value="undelivered">UNDELIVERED</option>
+          </select>
           <label class="sug-label" for="sBody">건의 내용 <span id="sCount">0 / 1000</span></label>
           <textarea id="sBody" maxlength="1000" rows="5" placeholder="바랐던 기능, 불편했던 점, 하고 싶은 말을 적어 주세요."></textarea>
           <div class="acct-row"><button class="contact-btn solid" type="submit" id="bSend">건의 보내기</button></div>
@@ -162,9 +171,13 @@ footer a{color:var(--ink);font-weight:500}
         <h3 class="sug-h">내 건의</h3>
         <ul class="sug-list" id="sugList"><li class="sug-empty">아직 보낸 건의가 없습니다.</li></ul>
       </div>
+    </section>
 
+    <section class="contact-box" id="contact">
+      <h2>문의함</h2>
+      <p>작업 의뢰, 오류 제보, 그 밖의 문의는 X로 보내 주세요.</p>
       <div class="acct-row">
-        <a class="contact-btn" href="https://x.com/ryndeploy" target="_blank" rel="noopener">문의하기 · X @ryndeploy</a>
+        <a class="contact-btn" href="https://x.com/ryndeploy" target="_blank" rel="noopener">X @ryndeploy로 문의하기</a>
       </div>
     </section>
   </div>
@@ -194,10 +207,11 @@ const A = window.RYN_ACCOUNT;
 const $ = id => document.getElementById(id);
 const fmt = t => { const d = new Date(t); if (!t || isNaN(d)) return ""; const p = n => String(n).padStart(2, "0"); return `${d.getFullYear()}.${p(d.getMonth()+1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; };
 const say = (t, err) => { const m = $("mSug"); m.textContent = t || ""; m.classList.toggle("err", !!err); };
+const GAME_NAME = {site:"사이트 전체", bookwarden:"Bookwarden", rotwake:"ROTWAKE", "code-incomplete":"CODE : THE INCOMPLETE", undelivered:"UNDELIVERED"};
 const renderList = async () => {
   const list = await A.mySuggestions();
   $("sugList").innerHTML = list === null ? `<li class="sug-empty">불러오지 못했습니다.</li>`
-    : list.length ? list.map(x => `<li><div class="sb">${esc(x.body)}</div><div class="sd">${fmt(x.created_at)}</div>${x.reply ? `<div class="sr"><b>답변 · ${fmt(x.replied_at)}</b>${esc(x.reply)}</div>` : `<div class="sd">답변 기다리는 중</div>`}</li>`).join("")
+    : list.length ? list.map(x => `<li><span class="sg">${esc(GAME_NAME[x.game] || x.game)}</span><div class="sb">${esc(x.body)}</div><div class="sd">${fmt(x.created_at)}</div>${x.reply ? `<div class="sr"><b>답변 · ${fmt(x.replied_at)}</b>${esc(x.reply)}</div>` : `<div class="sd">답변 기다리는 중</div>`}</li>`).join("")
     : `<li class="sug-empty">아직 보낸 건의가 없습니다.</li>`;
 };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -213,7 +227,7 @@ $("fSug").addEventListener("submit", async e => {
   e.preventDefault();
   const text = $("sBody").value;
   $("bSend").disabled = true; say("보내는 중…");
-  const r = await A.sendSuggestion(text);
+  const r = await A.sendSuggestion(text, $("sGame").value);
   $("bSend").disabled = false;
   if (r.msg) return say(r.msg, true);
   $("sBody").value = ""; $("sCount").textContent = "0 / 1000";
