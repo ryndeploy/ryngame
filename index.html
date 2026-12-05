@@ -47,7 +47,7 @@ a{color:inherit}
 .wrap{width:min(var(--wrap),100% - max(32px,6vw));margin-inline:auto}
 
 /* nav */
-.nav{position:sticky;top:0;z-index:20;background:rgba(17,17,19,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.nav{position:sticky;top:0;z-index:20;background:#111113;backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
 .brand{display:flex;align-items:center;gap:9px;text-decoration:none;font-family:var(--display);font-size:19px}
 .brand img{width:28px;height:28px;object-fit:contain}
@@ -231,7 +231,7 @@ dialog::backdrop{background:rgba(12,12,14,.94)}
         <li><a href="#work">작업</a></li>
         <li><a href="#plan">기획</a></li>
         <li><a href="#support">후원</a></li>
-        <li><a href="#contact">문의</a></li>
+        <li><a href="faq/">FAQ</a></li>
       </ul>
     </nav>
   </div>
@@ -297,9 +297,9 @@ dialog::backdrop{background:rgba(12,12,14,.94)}
         <div class="cta"><button type="button" class="btn solid" id="copyAcct">계좌번호 복사</button></div>
       </div>
       <div class="panel" id="contact">
-        <h2>문의</h2>
-        <p>작업 의뢰, 게임 의견, 오류 제보를 받습니다. 문의는 X(트위터)로 보내 주세요.</p>
-        <div class="cta"><a class="btn solid" href="https://x.com/ryndeploy" target="_blank" rel="noopener">X @ryndeploy</a></div>
+        <h2>FAQ · 문의</h2>
+        <p>자주 묻는 질문을 먼저 확인해 주세요. 해결되지 않으면 X로 보내 주세요.</p>
+        <div class="cta"><a class="btn solid" href="faq/">FAQ 보기</a><a class="btn ghost" href="https://x.com/ryndeploy" target="_blank" rel="noopener">X @ryndeploy</a></div>
       </div>
     </div>
   </section>

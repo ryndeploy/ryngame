@@ -105,6 +105,22 @@
       try { await ready; } catch (e) { return; }
       await sb.auth.signOut();
     },
+    async sendSuggestion(text) {
+      try { await ready; } catch (e) { return LIB_FAIL; }
+      if (!user) return { msg: "로그인한 뒤 건의를 보낼 수 있습니다." };
+      const t = String(text || "").trim();
+      if (!t) return { msg: "건의 내용을 적어 주세요." };
+      if (t.length > 1000) return { msg: "1000자까지 보낼 수 있습니다." };
+      const { error } = await sb.from("suggestions").insert({ body: t });
+      if (error) return { msg: /row-level|policy|violates/i.test(error.message) ? "오늘은 여기까지 보낼 수 있습니다. (하루 5건)" : KO(error.message) };
+      return {};
+    },
+    async mySuggestions() {
+      try { await ready; } catch (e) { return null; }
+      if (!user) return [];
+      const { data, error } = await sb.from("suggestions").select("body,reply,replied_at,created_at").order("created_at", { ascending: false }).limit(30);
+      return error ? null : (data || []);
+    },
     async saves() {
       try { await ready; } catch (e) { return null; }
       if (!user) return [];
