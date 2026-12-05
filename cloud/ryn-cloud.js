@@ -4,7 +4,9 @@
      <script src="https://ryngame.com/cloud/ryn-cloud.js"></script>
    - 로그인하지 않으면 지금처럼 이 브라우저에만 저장됩니다.
    - 로그인하면 prefixes로 시작하는 localStorage 항목을 계정(Supabase saves 표)에도 저장합니다.
-   - 로그인 상태는 .ryngame.com 쿠키에 두어 네 게임이 같이 씁니다. */
+   - 로그인 상태는 .ryngame.com 쿠키에 두어 네 게임이 같이 씁니다.
+   - 계정은 아이디 + 비밀번호. 아이디는 안에서 아이디@id.ryngame.com 으로 바꿔 Supabase에 넣습니다(메일은 보내지 않음).
+   - 비밀번호를 잊으면 복구 코드로 바꿉니다 (supabase/recovery.sql). */
 (() => {
   "use strict";
   const CFG = window.RYN_CLOUD || {};
@@ -117,6 +119,9 @@
     .who span{color:#a09fa6}
     .choice button{flex-direction:column;align-items:flex-start;gap:0;padding:10px 14px;text-align:left}
     .choice small{font-weight:400;color:#a09fa6;font-size:12.5px}
+    .code{margin-top:14px;padding:14px;border:1px dashed #5b6fd8;border-radius:4px;background:#111113;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:19px;font-weight:600;letter-spacing:.06em;text-align:center;user-select:all;-webkit-user-select:all}
+    .note{margin-top:10px;font-size:12.5px;color:#8f8e96}
+    .links{display:flex;justify-content:space-between;gap:8px}
     .hide{display:none!important}
   </style>
   <button class="pill" id="pill" type="button" aria-haspopup="dialog"><span class="dot" id="dot"></span><span id="pillTxt">로그인</span></button>
@@ -125,29 +130,45 @@
       <section id="vOut">
         <h2 id="ttl">RYN GAME 계정</h2>
         <p>로그인하면 세이브가 계정에도 저장되어 다른 기기에서도 이어서 할 수 있습니다. 로그인하지 않아도 지금처럼 이 브라우저에 저장됩니다.</p>
-        <div class="col" id="social">
-          <button class="google hide" id="bGoogle" type="button">Google로 계속하기</button>
-          <button class="kakao hide" id="bKakao" type="button">카카오로 계속하기</button>
-        </div>
-        <div class="or" id="or">이메일로 계속하기</div>
         <form class="col" id="fEmail" novalidate>
-          <input id="em" type="email" autocomplete="email" placeholder="이메일" aria-label="이메일" required>
+          <input id="em" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="아이디 (영문 소문자·숫자·_ 4~20자)" aria-label="아이디" required>
           <input id="pw" type="password" autocomplete="current-password" placeholder="비밀번호 (6자 이상)" aria-label="비밀번호" minlength="6" required>
           <div class="row"><button class="main" id="bIn" type="submit">로그인</button><button id="bUp" type="button">가입하기</button></div>
         </form>
         <div class="msg" id="msgOut" role="status"></div>
-        <button class="link" id="bClose1" type="button">닫기</button>
+        <p class="note">비밀번호를 잊으면 가입할 때 받는 복구 코드로만 찾을 수 있습니다.</p>
+        <div class="links"><button class="link" id="bForgot" type="button">비밀번호 찾기</button><button class="link" id="bClose1" type="button">닫기</button></div>
       </section>
       <section id="vIn" class="hide">
         <h2>RYN GAME 계정</h2>
         <div class="who"><b id="whoName"></b><span id="whoSync"></span></div>
         <div class="col">
           <button class="main" id="bNow" type="button">지금 계정에 저장</button>
+          <button id="bNewCode" type="button">복구 코드 새로 받기</button>
           <button id="bOut" type="button">로그아웃</button>
         </div>
         <p style="margin-top:10px">로그아웃해도 이 브라우저의 세이브는 지워지지 않습니다.</p>
         <div class="msg" id="msgIn" role="status"></div>
         <button class="link" id="bClose2" type="button">닫기</button>
+      </section>
+      <section id="vReset" class="hide">
+        <h2>비밀번호 찾기</h2>
+        <p>아이디와 가입할 때 받은 복구 코드를 넣고, 새 비밀번호를 정해 주세요.</p>
+        <form class="col" id="fReset" novalidate>
+          <input id="rId" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="아이디" aria-label="아이디">
+          <input id="rCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="복구 코드 (XXXX-XXXX-XXXX-XXXX)" aria-label="복구 코드">
+          <input id="rPw" type="password" autocomplete="new-password" placeholder="새 비밀번호 (6자 이상)" aria-label="새 비밀번호">
+          <button class="main" id="bReset" type="submit">비밀번호 바꾸기</button>
+        </form>
+        <div class="msg" id="msgReset" role="status"></div>
+        <button class="link" id="bBack" type="button">로그인으로 돌아가기</button>
+      </section>
+      <section id="vCode" class="hide">
+        <h2>복구 코드</h2>
+        <p id="codeLead"></p>
+        <div class="code" id="codeTxt"></div>
+        <div class="col"><button id="bCopy" type="button">코드 복사</button><button class="main" id="bAck" type="button">적어 뒀습니다</button></div>
+        <div class="msg" id="msgCode" role="status"></div>
       </section>
       <section id="vAsk" class="hide">
         <h2>어느 세이브를 쓸까요?</h2>
@@ -171,10 +192,10 @@
   };
   const pill = (txt, state) => { $("pillTxt").textContent = txt; $("dot").className = "dot" + (state ? " " + state : ""); };
   const say = (id, t, err) => { const m = $(id); m.textContent = t || ""; m.classList.toggle("err", !!err); };
-  const view = v => { ["vOut", "vIn", "vAsk"].forEach(x => $(x).classList.toggle("hide", x !== v)); };
-  let lastFocus = null;
+  const view = v => { ["vOut", "vIn", "vAsk", "vReset", "vCode"].forEach(x => $(x).classList.toggle("hide", x !== v)); };
+  let lastFocus = null, mustAck = false, pendingLogin = null;
   const open = v => { if (v) view(v); lastFocus = document.activeElement; $("wrap").classList.add("on"); const f = $(v || "vOut").querySelector("input,button"); if (f) f.focus(); };
-  const close = () => { if (asking) return; $("wrap").classList.remove("on"); if (lastFocus && lastFocus.focus) lastFocus.focus(); };
+  const close = () => { if (asking || mustAck) return; $("wrap").classList.remove("on"); if (lastFocus && lastFocus.focus) lastFocus.focus(); };
   ["bClose1", "bClose2"].forEach(id => $(id).onclick = close);
   $("wrap").addEventListener("click", e => { if (e.target === $("wrap")) close(); });
   root.addEventListener("keydown", e => { if (e.key === "Escape") close(); e.stopPropagation(); });
@@ -182,11 +203,11 @@
 
   const KO = m => {
     m = String(m || "");
-    if (/Invalid login credentials/i.test(m)) return "이메일 또는 비밀번호가 맞지 않습니다.";
-    if (/already registered|already been registered/i.test(m)) return "이미 가입된 이메일입니다. 로그인해 주세요.";
+    if (/Invalid login credentials/i.test(m)) return "아이디 또는 비밀번호가 맞지 않습니다.";
+    if (/already registered|already been registered/i.test(m)) return "이미 쓰고 있는 아이디입니다.";
     if (/Email not confirmed/i.test(m)) return "가입 확인 메일의 링크를 먼저 눌러 주세요.";
     if (/Password should be at least/i.test(m)) return "비밀번호는 6자 이상이어야 합니다.";
-    if (/valid email|invalid format|Unable to validate email/i.test(m)) return "이메일 주소를 다시 확인해 주세요.";
+    if (/valid email|invalid format|Unable to validate email/i.test(m)) return "아이디를 다시 확인해 주세요.";
     if (/rate limit|too many/i.test(m)) return "요청이 너무 많습니다. 잠시 뒤 다시 시도해 주세요.";
     if (/fetch|network/i.test(m)) return "인터넷 연결을 확인해 주세요.";
     return "문제가 생겼습니다. 잠시 뒤 다시 시도해 주세요. (" + m + ")";
@@ -256,23 +277,16 @@
 
   function showUser(u) {
     user = u;
-    if (!u) { ready = false; pill("로그인", ""); view("vOut"); return; }
-    $("whoName").textContent = u.email || (u.user_metadata && (u.user_metadata.name || u.user_metadata.full_name)) || "로그인됨";
-    view("vIn");
+    const keep = mustAck || asking;
+    if (!u) { ready = false; pill("로그인", ""); if (!keep) view("vOut"); return; }
+    $("whoName").textContent = (u.email || "").replace(/@id\.ryngame\.com$/, "") || "로그인됨";
+    if (!keep) view("vIn");
   }
 
   async function start() {
     sb = window.supabase.createClient(SB_URL, SB_KEY, {
       auth: { storage: cookieStore, storageKey: "ryn-auth", flowType: "pkce", detectSessionInUrl: true, persistSession: true, autoRefreshToken: true }
     });
-    // 켜져 있는 로그인 방식만 버튼 표시
-    fetch(SB_URL + "/auth/v1/settings", { headers: { apikey: SB_KEY } }).then(r => r.json()).then(s => {
-      const ex = s.external || {};
-      $("bGoogle").classList.toggle("hide", !ex.google);
-      $("bKakao").classList.toggle("hide", !ex.kakao);
-      if (!ex.google && !ex.kakao) { $("social").classList.add("hide"); $("or").classList.add("hide"); }
-    }).catch(() => {});
-
     let last = null;
     sb.auth.onAuthStateChange((ev, session) => {
       const u = session ? session.user : null;
@@ -288,30 +302,75 @@
   }
 
   $("pill").onclick = () => open(user ? "vIn" : "vOut");
-  const back = () => location.href.split("?")[0].split("#")[0];
-  $("bGoogle").onclick = () => sb && sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: back() } });
-  $("bKakao").onclick = () => sb && sb.auth.signInWithOAuth({ provider: "kakao", options: { redirectTo: back() } });
-  const creds = () => ({ email: $("em").value.trim(), password: $("pw").value });
+  const ID_RE = /^[a-z0-9_]{4,20}$/;
+  const toEmail = id => id.includes("@") ? id : id + "@id.ryngame.com";
+  const creds = () => ({ id: $("em").value.trim().toLowerCase(), password: $("pw").value });
   const lock = on => ["bIn", "bUp"].forEach(id => $(id).disabled = on);
+  function showCode(code, lead) {
+    mustAck = true;
+    $("codeTxt").textContent = code; $("codeLead").textContent = lead; say("msgCode", "");
+    open("vCode");
+  }
+  $("bCopy").onclick = () => {
+    const t = $("codeTxt").textContent;
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => say("msgCode", "복사했습니다. 메모장 같은 곳에 붙여넣어 두세요."), () => say("msgCode", "복사가 안 됩니다. 코드를 직접 적어 두세요.", true));
+  };
+  $("bAck").onclick = async () => {
+    mustAck = false;
+    if (pendingLogin) {
+      const c = pendingLogin; pendingLogin = null;
+      $("bAck").disabled = true;
+      const { error } = await sb.auth.signInWithPassword(c);
+      $("bAck").disabled = false;
+      if (error) { view("vOut"); say("msgOut", KO(error.message), true); return; }
+    }
+    view(user ? "vIn" : "vOut"); close();
+  };
+  async function newCode(lead) {
+    const { data, error } = await sb.rpc("set_recovery_code");
+    if (error || !data) { view("vIn"); open("vIn"); say("msgIn", "복구 코드를 받지 못했습니다. 계정 창의 「복구 코드 새로 받기」를 눌러 주세요.", true); return; }
+    showCode(data, lead);
+  }
   $("fEmail").onsubmit = async e => {
     e.preventDefault(); if (!sb) return;
-    const c = creds(); if (!c.email || !c.password) return say("msgOut", "이메일과 비밀번호를 넣어 주세요.", true);
+    const c = creds(); if (!c.id || !c.password) return say("msgOut", "아이디와 비밀번호를 넣어 주세요.", true);
     lock(true); say("msgOut", "로그인 중…");
-    const { error } = await sb.auth.signInWithPassword(c);
+    const { error } = await sb.auth.signInWithPassword({ email: toEmail(c.id), password: c.password });
     lock(false);
     if (error) say("msgOut", KO(error.message), true); else { say("msgOut", ""); $("pw").value = ""; if (!asking) close(); }
   };
   $("bUp").onclick = async () => {
     if (!sb) return;
-    const c = creds(); if (!c.email || c.password.length < 6) return say("msgOut", "이메일과 6자 이상 비밀번호를 넣어 주세요.", true);
+    const c = creds();
+    if (!ID_RE.test(c.id)) return say("msgOut", "아이디는 영문 소문자, 숫자, _로 4~20자입니다.", true);
+    if (c.password.length < 6) return say("msgOut", "비밀번호는 6자 이상이어야 합니다.", true);
     lock(true); say("msgOut", "가입 중…");
-    const { data, error } = await sb.auth.signUp({ ...c, options: { emailRedirectTo: back() } });
+    const { data, error } = await sb.auth.signUp({ email: toEmail(c.id), password: c.password });
     lock(false);
     if (error) return say("msgOut", KO(error.message), true);
-    $("pw").value = "";
-    if (!data.session) say("msgOut", "가입 확인 메일을 보냈습니다. 메일의 링크를 누르면 로그인됩니다.");
-    else { say("msgOut", ""); if (!asking) close(); }
+    $("pw").value = ""; say("msgOut", "");
+    if (data.session) await newCode("가입을 마쳤습니다. 비밀번호를 잊었을 때 이 코드가 있어야 찾을 수 있습니다. 지금 한 번만 보여 드리니 따로 적어 두세요.");
   };
+  $("bForgot").onclick = () => { $("rId").value = $("em").value.trim().toLowerCase(); say("msgReset", ""); open("vReset"); };
+  $("bBack").onclick = () => open("vOut");
+  $("fReset").onsubmit = async e => {
+    e.preventDefault(); if (!sb) return;
+    const id = $("rId").value.trim().toLowerCase(), code = $("rCode").value.trim(), pw = $("rPw").value;
+    if (!id || !code) return say("msgReset", "아이디와 복구 코드를 넣어 주세요.", true);
+    if (pw.length < 6) return say("msgReset", "새 비밀번호는 6자 이상이어야 합니다.", true);
+    $("bReset").disabled = true; say("msgReset", "확인 중…");
+    const { data, error } = await sb.rpc("reset_password_with_code", { p_username: id, p_code: code, p_new_password: pw });
+    $("bReset").disabled = false;
+    if (error) return say("msgReset", KO(error.message), true);
+    if (!data || !data.ok) {
+      const m = { bad_code: "아이디 또는 복구 코드가 맞지 않습니다.", locked: "틀린 시도가 많아 15분 동안 막혔습니다. 잠시 뒤 다시 해 주세요.", weak_password: "새 비밀번호는 6자 이상이어야 합니다." };
+      return say("msgReset", m[data && data.error] || "문제가 생겼습니다. 잠시 뒤 다시 시도해 주세요.", true);
+    }
+    $("rCode").value = ""; $("rPw").value = "";
+    pendingLogin = { email: toEmail(id), password: pw };
+    showCode(data.code, "비밀번호를 바꿨습니다. 예전 복구 코드는 이제 쓸 수 없으니, 아래 새 코드를 따로 적어 두세요. 「적어 뒀습니다」를 누르면 로그인됩니다.");
+  };
+  $("bNewCode").onclick = () => newCode("새 복구 코드입니다. 예전 코드는 이제 쓸 수 없습니다. 따로 적어 두세요.");
   $("bNow").onclick = () => { clearTimeout(timer); say("msgIn", ""); upload(); };
   $("bOut").onclick = async () => {
     clearTimeout(timer);
