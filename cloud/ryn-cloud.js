@@ -121,6 +121,27 @@
       const { data, error } = await sb.from("suggestions").select("game,body,reply,replied_at,created_at").order("created_at", { ascending: false }).limit(30);
       return error ? null : (data || []);
     },
+    async poll() {
+      try { await ready; } catch (e) { return null; }
+      const { data: p, error: e1 } = await sb.from("polls").select("id,question").eq("active", true).limit(1).maybeSingle();
+      if (e1) return null;
+      if (!p) return false;
+      const { data: opts, error: e2 } = await sb.from("poll_options").select("id,label,sort").eq("poll_id", p.id).order("sort");
+      const { data: res, error: e3 } = await sb.rpc("poll_results", { p_poll: p.id });
+      if (e2 || e3) return null;
+      let mine = null;
+      if (user) { const { data: m } = await sb.rpc("my_vote", { p_poll: p.id }); mine = m == null ? null : Number(m); }
+      const counts = {};
+      (res || []).forEach(r => { counts[r.option_id] = Number(r.votes); });
+      return { id: p.id, question: p.question, mine, options: (opts || []).map(o => ({ id: o.id, label: o.label, votes: counts[o.id] || 0 })) };
+    },
+    async vote(pollId, optionId) {
+      try { await ready; } catch (e) { return { msg: LIB_FAIL.msg }; }
+      if (!user) return { msg: "로그인한 뒤 투표할 수 있습니다." };
+      const { error } = await sb.rpc("cast_vote", { p_poll: pollId, p_option: optionId });
+      if (error) return { msg: /RYN_NOT_LOGGED_IN/.test(error.message) ? "로그인한 뒤 투표할 수 있습니다." : KO(error.message) };
+      return {};
+    },
     async saves() {
       try { await ready; } catch (e) { return null; }
       if (!user) return [];
