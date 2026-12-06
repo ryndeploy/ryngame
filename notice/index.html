@@ -81,6 +81,12 @@ footer a{color:var(--ink);font-weight:500}
   .list .title{grid-column:1/-1;grid-row:2}
   .list .date{justify-self:end}
 }
+.sr-box{display:block;margin:0 0 12px}
+.sr-box input{width:100%;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:4px;background:var(--mat);color:var(--ink);font:inherit;font-size:15px}
+.sr-box input:focus{outline:2px solid var(--ember-hi);outline-offset:1px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.count{margin:0 0 12px;color:var(--ash);font-size:13.5px}
+mark{background:rgba(91,111,216,.45);color:inherit;border-radius:2px;padding:0 1px}
 </style>
 </head>
 <body>
@@ -109,6 +115,8 @@ footer a{color:var(--ink);font-weight:500}
       <p>게임 업데이트, 점검, 사이트 소식을 올립니다. <a class="rss" href="feed.xml">RSS로 구독하기</a></p>
     </div>
     <div class="filters" id="filters" aria-label="공지 분류"></div>
+    <label class="sr-box"><span class="sr-only">공지 검색</span><input type="search" id="q" placeholder="공지 제목이나 내용을 검색하세요" autocomplete="off"></label>
+    <p class="count" id="count" aria-live="polite"></p>
     <ul class="list" id="notices" tabindex="-1"></ul>
   </div>
 </main>
@@ -130,18 +138,33 @@ const fmt = d => d.replaceAll("-", ".");
 const filters = document.getElementById("filters");
 const list = document.getElementById("notices");
 filters.innerHTML = TAGS.map((t, i) => `<button type="button" aria-pressed="${i === 0}" data-t="${esc(t)}">${esc(t)}</button>`).join("");
-const render = t => {
-  const rows = N.filter(n => t === "전체" || n.tag === t);
+let curTag = "전체", curQ = "";
+const hl = text => {
+  const t = esc(text);
+  if (!curQ) return t;
+  const re = new RegExp(curQ.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+"), "gi");
+  return t.replace(re, m => `<mark>${m}</mark>`);
+};
+const render = () => {
+  const q = curQ.toLowerCase();
+  const rows = N.filter(n => (curTag === "전체" || n.tag === curTag) &&
+    (!q || (n.title + " " + n.body.join(" ")).toLowerCase().includes(q)));
+  document.getElementById("count").textContent = curQ ? `「${curQ}」 검색 결과 ${rows.length}개` : "";
   list.innerHTML = rows.length ? rows.map((n, i) => `<li><details${i === 0 ? " open" : ""}>
-    <summary><span class="tag ${CLS[n.tag] || ""}">${esc(n.tag)}</span><span class="title">${esc(n.title)}</span><time class="date" datetime="${esc(n.date)}">${fmt(esc(n.date))}</time></summary>
-    <div class="body">${n.body.map(p => `<p>${esc(p)}</p>`).join("")}</div>
-  </details></li>`).join("") : `<li class="empty">아직 올라온 공지가 없습니다.</li>`;
+    <summary><span class="tag ${CLS[n.tag] || ""}">${esc(n.tag)}</span><span class="title">${hl(n.title)}</span><time class="date" datetime="${esc(n.date)}">${fmt(esc(n.date))}</time></summary>
+    <div class="body">${n.body.map(p => `<p>${hl(p)}</p>`).join("")}</div>
+  </details></li>`).join("") : `<li class="empty">${curQ ? "검색 결과가 없습니다." : "아직 올라온 공지가 없습니다."}</li>`;
 };
 filters.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   filters.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
-  render(b.dataset.t);
+  curTag = b.dataset.t;
+  render();
 });
-render("전체");
+document.getElementById("q").addEventListener("input", e => {
+  curQ = e.target.value.trim();
+  render();
+});
+render();
 </script>
 </body>
