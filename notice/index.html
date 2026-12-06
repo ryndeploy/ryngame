@@ -6,6 +6,7 @@
 <title>공지 · RYN GAME</title>
 <meta name="description" content="RYN GAME의 게임 업데이트, 점검, 사이트 소식입니다.">
 <link rel="canonical" href="https://ryngame.com/notice/">
+<link rel="alternate" type="application/rss+xml" title="RYN GAME 공지" href="feed.xml">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ryngame.com/notice/">
 <meta property="og:title" content="공지 · RYN GAME">
@@ -47,6 +48,7 @@ a{color:inherit}
 main{flex:1;padding:clamp(40px,6vw,72px) 0}
 .head h1{font-size:clamp(34px,4.4vw,48px);line-height:1}
 .head p{margin-top:10px;color:var(--ash);font-size:15px}
+.rss{color:var(--ink);font-weight:500;white-space:nowrap}
 
 .filters{display:flex;flex-wrap:wrap;gap:6px;margin:clamp(22px,3vw,30px) 0 14px}
 .filters button{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--mat);color:var(--ash);font:inherit;font-size:14px;font-weight:500;cursor:pointer}
@@ -104,7 +106,7 @@ footer a{color:var(--ink);font-weight:500}
   <div class="wrap">
     <div class="head">
       <h1>공지</h1>
-      <p>게임 업데이트, 점검, 사이트 소식을 올립니다.</p>
+      <p>게임 업데이트, 점검, 사이트 소식을 올립니다. <a class="rss" href="feed.xml">RSS로 구독하기</a></p>
     </div>
     <div class="filters" id="filters" aria-label="공지 분류"></div>
     <ul class="list" id="notices" tabindex="-1"></ul>
