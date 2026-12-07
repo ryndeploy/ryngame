@@ -162,6 +162,7 @@ footer a{color:var(--ink);font-weight:500}
             <option value="rotwake">ROTWAKE</option>
             <option value="code-incomplete">CODE : THE INCOMPLETE</option>
             <option value="undelivered">UNDELIVERED</option>
+            <option value="bitterbloom">BITTERBLOOM</option>
           </select>
           <label class="sug-label" for="sBody">건의 내용 <span id="sCount">0 / 1000</span></label>
           <textarea id="sBody" maxlength="1000" rows="5" placeholder="바랐던 기능, 불편했던 점, 하고 싶은 말을 적어 주세요."></textarea>
@@ -207,7 +208,7 @@ const A = window.RYN_ACCOUNT;
 const $ = id => document.getElementById(id);
 const fmt = t => { const d = new Date(t); if (!t || isNaN(d)) return ""; const p = n => String(n).padStart(2, "0"); return `${d.getFullYear()}.${p(d.getMonth()+1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; };
 const say = (t, err) => { const m = $("mSug"); m.textContent = t || ""; m.classList.toggle("err", !!err); };
-const GAME_NAME = {site:"사이트 전체", bookwarden:"Bookwarden", rotwake:"ROTWAKE", "code-incomplete":"CODE : THE INCOMPLETE", undelivered:"UNDELIVERED"};
+const GAME_NAME = {site:"사이트 전체", bookwarden:"Bookwarden", rotwake:"ROTWAKE", "code-incomplete":"CODE : THE INCOMPLETE", undelivered:"UNDELIVERED", bitterbloom:"BITTERBLOOM"};
 const renderList = async () => {
   const list = await A.mySuggestions();
   $("sugList").innerHTML = list === null ? `<li class="sug-empty">불러오지 못했습니다.</li>`
