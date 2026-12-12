@@ -604,8 +604,8 @@ const GAMES_ACC = [
   { id: "undelivered", title: "UNDELIVERED", url: "https://undelivered.ryngame.com/" },
   { id: "krevlis", title: "KREVLIS", url: "https://krevlis.ryngame.com/" },
   { id: "rotwake", title: "ROTWAKE", url: "https://rotwake.ryngame.com/" },
-  { id: "code-incomplete", title: "CODE : THE INCOMPLETE", url: "https://code-incomplete.ryngame.com/" },
-  { id: "bitterbloom", title: "BITTERBLOOM", url: "https://bitterbloom.ryngame.com/" }
+  { id: "code-incomplete", title: "CODE : THE INCOMPLETE", url: "https://code-incomplete.ryngame.com/", locked: true },
+  { id: "bitterbloom", title: "BITTERBLOOM", url: "https://bitterbloom.ryngame.com/", locked: true }
 ];
 let mustAck = false, pending = null;
 
@@ -628,7 +628,7 @@ async function renderAccount() {
     ? `<li><small>세이브 정보를 불러오지 못했습니다.</small></li>`
     : GAMES_ACC.map(g => {
         const s = list.find(x => x.game === g.id);
-        return `<li><b>${g.title}</b><small>${s ? "계정에 저장된 세이브 있음 · 마지막 저장 " + fmt(s.updated_at) : "계정에 저장된 세이브 없음"}</small><a href="${g.url}" target="_blank" rel="noopener">플레이하기</a></li>`;
+        return `<li><b>${g.title}</b><small>${s ? "계정에 저장된 세이브 있음 · 마지막 저장 " + fmt(s.updated_at) : "계정에 저장된 세이브 없음"}</small>${g.locked?'<button type="button" disabled>플레이 불가</button>':`<a href="${g.url}" target="_blank" rel="noopener">플레이하기</a>`}</li>`;
       }).join("");
 }
 
