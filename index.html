@@ -70,6 +70,7 @@ a{color:inherit}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1.5px solid var(--ink);text-decoration:none;font-weight:600;font-size:15px;border-radius:3px;background:none;color:var(--ink);font-family:inherit;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
 .btn.solid{background:var(--ink);color:var(--paper)}
+.btn:disabled{opacity:.45;cursor:not-allowed;background:none;color:var(--ink)}
 .btn.solid:hover{background:var(--ember);border-color:var(--ember-hi);color:#fff}
 .btn.ghost:hover{background:var(--ink);color:var(--paper)}
 .shelf-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px;font-size:14px;color:var(--ash)}
@@ -458,13 +459,13 @@ const GAMES = [
     text:"봉쇄된 감염 구역에 들어선 각성자가 되어 살아남는 바이오 호러 생존 게임입니다. 크리쳐의 움직임을 관찰해 약점인 중심세포를 찾아내고, 선택마다 위협 확률을 따져 움직입니다.",
     ai:"원화는 직접 그렸고, 코딩 일부에 AI의 도움을 받았습니다." },
   { id:"code", title:"CODE : THE INCOMPLETE", url:"https://code-incomplete.ryngame.com/",
-    img:"assets/games/code.webp", alt2:"assets/games/code-2.webp", pix:true,
+    img:"assets/games/code.webp", alt2:"assets/games/code-2.webp", pix:true, locked:true, note:"아직 플레이할 수 없습니다. 2028년 상반기까지 작업 예정입니다.",
     imgAlt:"붉은 노을 아래 무너진 도시의 실루엣을 그린 도트 배경",
     chips:["생존 호러","1장 「붉은 항구」까지"], warn:["유혈·신체 변형"],
     text:"감염 실험의 실패작 K-17, 카인의 이야기입니다. 억제제로 감염도를 버티며 선택을 이어 가는 생존 호러이고, 지금은 1장 「붉은 항구」까지 만들었습니다.",
     ai:"원화는 직접 그렸고, 코딩 일부에 AI의 도움을 받았습니다." },
   { id:"bitterbloom", title:"BITTERBLOOM", url:"https://bitterbloom.ryngame.com/",
-    img:"assets/games/bitterbloom.webp", alt2:"assets/games/bitterbloom-2.webp",
+    img:"assets/games/bitterbloom.webp", alt2:"assets/games/bitterbloom-2.webp", locked:true, note:"아직 플레이할 수 없습니다. 2028년 상반기까지 작업 예정입니다.",
     imgAlt:"어두운 중세 마을 식당의 카운터와 요리 도구가 보이는 쿼터뷰 픽셀아트 장면",
     chips:["쿼터뷰 픽셀 경영 시뮬","테스트 버전"], warn:[],
     text:"어두운 중세 판타지 마을의 오래된 심야 식당을 운영하는 요리·경영 게임입니다. 재료를 손질하고 요리해 손님에게 서빙하며 식당을 키워 갑니다. 지금은 식당 운영 단계까지 만들었습니다.",
@@ -507,7 +508,7 @@ document.getElementById("gameList").innerHTML = GAMES.map(g => `
       <p>${esc(g.text)}</p>
       <div class="notice"><b>AI 사용 안내</b>${esc(g.ai)}</div>
       <div class="foot">
-        <a class="btn solid" href="${g.url}" target="_blank" rel="noopener">플레이하기</a>
+        ${g.locked?'<button class="btn solid" type="button" disabled>플레이 불가</button>':`<a class="btn solid" href="${g.url}" target="_blank" rel="noopener">플레이하기</a>`}
         ${g.note?`<small>${esc(g.note)}</small>`:""}
       </div>
     </div>
