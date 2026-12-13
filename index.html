@@ -348,7 +348,7 @@ dialog::backdrop{background:rgba(12,12,14,.94)}
 <footer>
   <div class="wrap">
     <div>RYN GAME · 은룡<br>AI 사용 여부는 작품별로 표기합니다.</div>
-    <div><a href="https://x.com/ryndeploy" target="_blank" rel="noopener">X @ryndeploy</a></div>
+    <div><a href="privacy/">개인정보 처리방침</a> · <a href="https://x.com/ryndeploy" target="_blank" rel="noopener">X @ryndeploy</a></div>
   </div>
 </footer>
 
@@ -373,6 +373,8 @@ dialog::backdrop{background:rgba(12,12,14,.94)}
       <form id="fSignup" class="acct-form" novalidate>
         <label>아이디<input id="sId" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="영문 소문자·숫자·_ 4~20자"></label>
         <label>비밀번호<input id="sPw" type="password" autocomplete="new-password" placeholder="6자 이상"></label>
+        <label>생년월일<input id="sBirth" type="date" autocomplete="bday"></label>
+        <p class="acct-note">생년월일은 한 번 정하면 바꿀 수 없습니다. 19세 이상 게임을 하려면 필요합니다.</p>
         <button class="acct-main" type="submit">가입하기</button>
       </form>
       <p class="acct-msg" id="mSignup" role="status"></p>
@@ -385,6 +387,16 @@ dialog::backdrop{background:rgba(12,12,14,.94)}
       <div class="acct-code" id="codeTxt"></div>
       <div class="acct-form"><button type="button" id="bCopy">코드 복사</button><button class="acct-main" type="button" id="bAck">적어 뒀습니다</button></div>
       <p class="acct-msg" id="mCode" role="status"></p>
+    </section>
+
+    <section id="vBirth" hidden>
+      <h3>생년월일 입력</h3>
+      <p>계정을 쓰려면 생년월일을 먼저 입력해 주세요. 19세 이상 게임을 하는 데 쓰이며, 한 번 정하면 바꿀 수 없습니다.</p>
+      <form id="fBirth" class="acct-form" novalidate>
+        <label>생년월일<input id="bBirth" type="date" autocomplete="bday"></label>
+        <button class="acct-main" type="submit">저장하기</button>
+      </form>
+      <p class="acct-msg" id="mBirth" role="status"></p>
     </section>
 
     <section id="vReset" hidden>
@@ -403,6 +415,13 @@ dialog::backdrop{background:rgba(12,12,14,.94)}
     <section id="vAccount" hidden>
       <h3>계정</h3>
       <p class="acct-who">아이디 <b id="aName"></b></p>
+      <p class="acct-who">생년월일 <b id="aBirth"></b> <small>(한 번 정하면 바꿀 수 없습니다)</small></p>
+      <form id="fInfo" class="acct-form" novalidate>
+        <label>닉네임<input id="iNick" type="text" maxlength="20" placeholder="20자 이내"></label>
+        <label>연락 이메일 (선택)<input id="iMail" type="email" maxlength="254" autocomplete="email"></label>
+        <button class="acct-main" type="submit">정보 저장</button>
+      </form>
+      <p class="acct-msg" id="mInfo" role="status"></p>
       <ul class="acct-games" id="aGames"></ul>
       <div class="acct-form">
         <button type="button" id="bNewCode">복구 코드 새로 받기</button>
@@ -439,18 +458,18 @@ const GAMES = [
     chips:["중세 실루엣 일러스트 어드벤처","5장까지"], warn:[], update:"5장 추가",
     text:"금서를 추적하는 사서의 기록. 실루엣 일러스트로 그린 중세 도서관 어드벤처입니다. 지금은 5장까지 플레이할 수 있고, 이후 이야기는 업데이트로 이어집니다. 완성본이 아니라서 오류가 있을 수 있습니다.",
     ai:"게임콘텐츠 융합 전공 수업에서 기획한 작품입니다. 담당 교수님의 지시에 따라 게임 속 이미지에만 AI를 사용했습니다." },
-  { id:"undelivered", title:"UNDELIVERED", url:"https://undelivered.ryngame.com/", badge:"19",
+  { id:"undelivered", title:"UNDELIVERED", url:"https://undelivered.ryngame.com/", badge:"19", adult:true,
     img:"assets/games/undelivered.webp", alt2:"assets/games/undelivered-2.webp",
     imgAlt:"분홍빛 노을 속 놀이공원 광장에 놓인 택배 상자",
     chips:["드림코어 호러 탐색 퍼즐","테스트 버전"], warn:["19세 이용가","공포·고어"],
     text:"폐업한 배송센터에서 '가장 행복했던 날'을 받으러 간 주인공의 이야기입니다. 행복한 꿈속에서 이질감을 찾아내고 단서를 이어 붙여 진실에 다가가는 드림코어 호러 탐색 퍼즐 어드벤처입니다.",
-    ai:"배경 이미지는 블렌더로 만들고 three.js로 입혔습니다. 코딩 일부에 AI의 도움을 받았습니다." },
-  { id:"krevlis", title:"KREVLIS", url:"https://krevlis.ryngame.com/", badge:"19",
+    ai:"배경 이미지는 블렌더로 만들고 three.js로 입혔습니다. 코딩 일부에 AI의 도움을 받았습니다.", note:"19세 게임입니다. 로그인하고 생년월일을 입력한 뒤 플레이할 수 있습니다." },
+  { id:"krevlis", title:"KREVLIS", url:"https://krevlis.ryngame.com/", badge:"19", adult:true,
     img:"assets/games/krevlis.webp", alt2:"assets/games/krevlis-2.webp",
     imgAlt:"어두운 지하 복도의 3D 장면 위에 메뉴가 떠 있는 KREVLIS 화면",
     chips:["1인칭 심리 공포 · 형사 추리","테스트 버전"], warn:["19세 이용가","공포"],
     text:"범인을 찾는 동안, 자신의 판단까지 의심하게 만드는 1인칭 심리 공포 · 형사 추리 게임입니다. 지금은 타이틀과 프롤로그까지 공개된 테스트 버전입니다.",
-    ai:"3D 화면은 three.js로 만들었고, 코딩에 AI의 도움을 받았습니다." },
+    ai:"3D 화면은 three.js로 만들었고, 코딩에 AI의 도움을 받았습니다.", note:"19세 게임입니다. 로그인하고 생년월일을 입력한 뒤 플레이할 수 있습니다." },
   { id:"rotwake", title:"ROTWAKE", url:"https://rotwake.ryngame.com/",
     img:"assets/games/rotwake.webp", alt2:"assets/games/rotwake-2.webp",
     imgAlt:"야간 투시 카메라에 잡힌 어두운 숲 속의 인물",
@@ -507,7 +526,7 @@ document.getElementById("gameList").innerHTML = GAMES.map(g => `
       <p>${esc(g.text)}</p>
       <div class="notice"><b>AI 사용 안내</b>${esc(g.ai)}</div>
       <div class="foot">
-        ${g.locked?'<button class="btn solid" type="button" disabled>플레이 불가</button>':`<a class="btn solid" href="${g.url}" target="_blank" rel="noopener">플레이하기</a>`}
+        ${g.locked?'<button class="btn solid" type="button" disabled>플레이 불가</button>':`<a class="btn solid" href="${g.url}" target="_blank" rel="noopener"${g.adult?' data-adult="1"':''}>플레이하기</a>`}
         ${g.note?`<small>${esc(g.note)}</small>`:""}
       </div>
     </div>
@@ -596,12 +615,12 @@ if (latest) {
 const A = window.RYN_ACCOUNT;
 const $ = id => document.getElementById(id);
 const dlg = $("acct"), btn = $("acctBtn");
-const SECTIONS = ["vLogin", "vSignup", "vCode", "vReset", "vAccount"];
-const MSGS = ["mLogin", "mSignup", "mCode", "mReset", "mAcct"];
+const SECTIONS = ["vLogin", "vSignup", "vCode", "vBirth", "vReset", "vAccount"];
+const MSGS = ["mLogin", "mSignup", "mCode", "mBirth", "mReset", "mAcct", "mInfo"];
 const GAMES_ACC = [
   { id: "bookwarden", title: "Bookwarden", url: "https://bookwarden.ryngame.com/" },
-  { id: "undelivered", title: "UNDELIVERED", url: "https://undelivered.ryngame.com/" },
-  { id: "krevlis", title: "KREVLIS", url: "https://krevlis.ryngame.com/" },
+  { id: "undelivered", title: "UNDELIVERED", url: "https://undelivered.ryngame.com/", adult: true },
+  { id: "krevlis", title: "KREVLIS", url: "https://krevlis.ryngame.com/", adult: true },
   { id: "rotwake", title: "ROTWAKE", url: "https://rotwake.ryngame.com/" },
   { id: "code-incomplete", title: "CODE : THE INCOMPLETE", url: "https://code-incomplete.ryngame.com/", locked: true },
   { id: "bitterbloom", title: "BITTERBLOOM", url: "https://bitterbloom.ryngame.com/", locked: true }
@@ -619,15 +638,21 @@ const fmt = t => {
 };
 const closeDlg = () => { if (!mustAck && dlg.open) dlg.close(); };
 
-async function renderAccount() {
+const ageOf = s => { const b = new Date(s + "T00:00:00"), t = new Date(); let a = t.getFullYear() - b.getFullYear(); if (t < new Date(t.getFullYear(), b.getMonth(), b.getDate())) a--; return a; };
+
+async function renderAccount(prof) {
   const u = A.user();
   $("aName").textContent = u && u.email ? u.email.replace(/@id\.ryngame\.com$/, "") : "";
+  const p = prof || (await A.getProfile()) || {};
+  $("aBirth").textContent = p.birth_date || "미입력";
+  $("iNick").value = p.nickname || "";
+  $("iMail").value = p.contact_email || "";
   const list = await A.saves();
   $("aGames").innerHTML = list === null
     ? `<li><small>세이브 정보를 불러오지 못했습니다.</small></li>`
     : GAMES_ACC.map(g => {
         const s = list.find(x => x.game === g.id);
-        return `<li><b>${g.title}</b><small>${s ? "계정에 저장된 세이브 있음 · 마지막 저장 " + fmt(s.updated_at) : "계정에 저장된 세이브 없음"}</small>${g.locked?'<button type="button" disabled>플레이 불가</button>':`<a href="${g.url}" target="_blank" rel="noopener">플레이하기</a>`}</li>`;
+        return `<li><b>${g.title}</b><small>${s ? "계정에 저장된 세이브 있음 · 마지막 저장 " + fmt(s.updated_at) : "계정에 저장된 세이브 없음"}</small>${g.locked?'<button type="button" disabled>플레이 불가</button>':`<a href="${g.url}" target="_blank" rel="noopener"${g.adult?' data-adult="1"':''}>플레이하기</a>`}</li>`;
       }).join("");
 }
 
@@ -636,8 +661,11 @@ async function refresh() {
   btn.textContent = u ? "계정" : "로그인";
   if (!dlg.open || mustAck) return;
   if (!u) { show("vLogin"); return; }
+  const p = await A.getProfile();
+  if (p === null) { show("vAccount"); return say("mAcct", "계정 정보를 불러오지 못했습니다. 잠시 뒤 다시 해 주세요.", true); }
+  if (!p.birth_date) { show("vBirth"); return; }
   show("vAccount");
-  await renderAccount();
+  await renderAccount(p);
 }
 A.onChange(() => refresh());
 
@@ -670,14 +698,16 @@ $("fLogin").addEventListener("submit", async e => {
 /* 회원가입: 가입 → 복구 코드 한 번 보여 주기 → 적어 뒀습니다 */
 $("fSignup").addEventListener("submit", async e => {
   e.preventDefault();
-  const id = $("sId").value.trim().toLowerCase(), pw = $("sPw").value;
+  const id = $("sId").value.trim().toLowerCase(), pw = $("sPw").value, birth = $("sBirth").value;
+  if (!birth) return say("mSignup", "생년월일을 넣어 주세요. 19세 이상 게임을 하려면 필요합니다.", true);
   mustAck = true;
   busy($("fSignup"), true); say("mSignup", "가입 중…");
   const r = await A.signUp(id, pw);
   busy($("fSignup"), false);
   if (r.msg) { mustAck = false; return say("mSignup", r.msg, true); }
-  $("sPw").value = "";
+  $("sPw").value = ""; $("sBirth").value = "";
   if (!r.signedIn) { mustAck = false; show("vLogin"); return say("mLogin", "가입은 됐습니다. 아이디와 비밀번호로 로그인해 주세요.", false); }
+  await A.setBirthDate(birth); // 실패하면 다음 로그인 때 생년월일 입력 화면에서 다시 받습니다
   const c = await A.newCode();
   if (c.msg) { mustAck = false; return say("mSignup", "가입은 됐지만 복구 코드를 받지 못했습니다. 로그인한 뒤 「복구 코드 새로 받기」를 눌러 주세요.", true); }
   showCode(c.code, "가입을 마쳤습니다. 비밀번호를 잊었을 때 이 코드가 있어야 찾을 수 있습니다. 지금 한 번만 보여 드리니 따로 적어 두세요.");
@@ -720,6 +750,41 @@ $("fReset").addEventListener("submit", async e => {
   $("rCode").value = ""; $("rPw").value = "";
   pending = { id, pw };
   showCode(r.code, "비밀번호를 바꿨습니다. 예전 복구 코드는 이제 쓸 수 없으니, 아래 새 코드를 따로 적어 두세요. 「적어 뒀습니다」를 누르면 로그인됩니다.");
+});
+
+/* 생년월일 입력: 한 번 저장하면 바꿀 수 없습니다 */
+$("fBirth").addEventListener("submit", async e => {
+  e.preventDefault();
+  const v = $("bBirth").value;
+  if (!v) return say("mBirth", "생년월일을 골라 주세요.", true);
+  busy($("fBirth"), true); say("mBirth", "저장 중…");
+  const r = await A.setBirthDate(v);
+  busy($("fBirth"), false);
+  if (r.msg) return say("mBirth", r.msg, true);
+  say("mBirth", "");
+  await refresh();
+});
+
+/* 정보 수정: 닉네임·연락 이메일 */
+$("fInfo").addEventListener("submit", async e => {
+  e.preventDefault();
+  busy($("fInfo"), true); say("mInfo", "저장 중…");
+  const r = await A.saveInfo($("iNick").value, $("iMail").value);
+  busy($("fInfo"), false);
+  say("mInfo", r.msg || "저장했습니다.", !!r.msg);
+});
+
+/* 19세 게임: 로그인 → 생년월일 → 나이 확인 뒤에만 열립니다 */
+document.addEventListener("click", async e => {
+  const a = e.target.closest && e.target.closest('a[data-adult="1"]');
+  if (!a) return;
+  e.preventDefault();
+  if (!A.user()) { openDlg("vLogin"); return say("mLogin", "19세 게임은 로그인한 뒤 플레이할 수 있습니다.", true); }
+  const p = await A.getProfile();
+  if (p === null) { openDlg("vAccount"); return say("mAcct", "계정 정보를 불러오지 못했습니다. 잠시 뒤 다시 해 주세요.", true); }
+  if (!p.birth_date) { openDlg("vBirth"); return; }
+  if (ageOf(p.birth_date) < 19) { openDlg("vAccount"); return say("mAcct", "만 19세 이상만 이 게임을 플레이할 수 있습니다.", true); }
+  window.open(a.href, "_blank", "noopener");
 });
 
 /* 계정 화면 */

@@ -105,6 +105,32 @@
       try { await ready; } catch (e) { return; }
       await sb.auth.signOut();
     },
+    async getProfile() {
+      try { await ready; } catch (e) { return null; }
+      if (!user) return {};
+      const { data, error } = await sb.from("profiles").select("birth_date,nickname,contact_email").eq("user_id", user.id).maybeSingle();
+      return error ? null : (data || {});
+    },
+    async setBirthDate(dateStr) {
+      try { await ready; } catch (e) { return LIB_FAIL; }
+      if (!user) return { msg: "로그인한 뒤 입력할 수 있습니다." };
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr || "")) return { msg: "생년월일을 골라 주세요." };
+      const d = new Date(dateStr + "T00:00:00");
+      if (isNaN(d) || d > new Date() || d.getFullYear() < 1900) return { msg: "생년월일을 다시 확인해 주세요." };
+      const { error } = await sb.from("profiles").upsert({ user_id: user.id, birth_date: dateStr }, { onConflict: "user_id" });
+      if (error) return { msg: /birth_date_locked/.test(error.message) ? "생년월일은 한 번 정하면 바꿀 수 없습니다." : "저장하지 못했습니다. 잠시 뒤 다시 해 주세요." };
+      return {};
+    },
+    async saveInfo(nickname, contactEmail) {
+      try { await ready; } catch (e) { return LIB_FAIL; }
+      if (!user) return { msg: "로그인한 뒤 저장할 수 있습니다." };
+      const nick = String(nickname || "").trim();
+      const mail = String(contactEmail || "").trim();
+      if (nick.length > 20) return { msg: "닉네임은 20자까지입니다." };
+      if (mail && (mail.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail))) return { msg: "연락 이메일 형식을 확인해 주세요." };
+      const { error } = await sb.from("profiles").upsert({ user_id: user.id, nickname: nick || null, contact_email: mail || null }, { onConflict: "user_id" });
+      return error ? { msg: "저장하지 못했습니다. 잠시 뒤 다시 해 주세요." } : {};
+    },
     async sendSuggestion(text, game) {
       try { await ready; } catch (e) { return LIB_FAIL; }
       if (!user) return { msg: "로그인한 뒤 건의를 보낼 수 있습니다." };
