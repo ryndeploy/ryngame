@@ -196,6 +196,10 @@ dialog::backdrop{background:rgba(12,12,14,.94)}
 .acct-form label{display:flex;flex-direction:column;gap:4px;font-size:13.5px;color:var(--ash)}
 .acct-form input{min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:3px;background:var(--paper);color:var(--ink);font:inherit;font-size:15px}
 .acct-form input:focus{outline:2px solid var(--ember-hi);outline-offset:1px}
+.birth-pick{border:0;padding:0;display:flex;gap:6px;flex-wrap:wrap;min-width:0}
+.birth-pick legend{font-size:13.5px;color:var(--ash);margin-bottom:4px;padding:0}
+.birth-pick select{flex:1 1 0;min-width:0;min-height:44px;padding:0 8px;border:1px solid var(--line);border-radius:3px;background:var(--paper);color:var(--ink);font:inherit;font-size:15px}
+.birth-pick select:focus{outline:2px solid var(--ember-hi);outline-offset:1px}
 .acct-box button{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:3px;background:var(--mat2);color:var(--ink);font:inherit;font-weight:600;font-size:14.5px;cursor:pointer}
 .acct-box button:hover{border-color:var(--ash)}
 .acct-box button:disabled{opacity:.5;cursor:default}
@@ -373,7 +377,7 @@ dialog::backdrop{background:rgba(12,12,14,.94)}
       <form id="fSignup" class="acct-form" novalidate>
         <label>아이디<input id="sId" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="영문 소문자·숫자·_ 4~20자"></label>
         <label>비밀번호<input id="sPw" type="password" autocomplete="new-password" placeholder="6자 이상"></label>
-        <label>생년월일<input id="sBirth" type="date" autocomplete="bday"></label>
+        <fieldset class="birth-pick"><legend>생년월일</legend><select id="sY" aria-label="년"></select><select id="sM" aria-label="월"></select><select id="sD" aria-label="일"></select><input id="sBirth" type="hidden"></fieldset>
         <p class="acct-note">생년월일은 한 번 정하면 바꿀 수 없습니다. 19세 이상 게임을 하려면 필요합니다.</p>
         <button class="acct-main" type="submit">가입하기</button>
       </form>
@@ -393,7 +397,7 @@ dialog::backdrop{background:rgba(12,12,14,.94)}
       <h3>생년월일 입력</h3>
       <p>계정을 쓰려면 생년월일을 먼저 입력해 주세요. 19세 이상 게임을 하는 데 쓰이며, 한 번 정하면 바꿀 수 없습니다.</p>
       <form id="fBirth" class="acct-form" novalidate>
-        <label>생년월일<input id="bBirth" type="date" autocomplete="bday"></label>
+        <fieldset class="birth-pick"><legend>생년월일</legend><select id="bY" aria-label="년"></select><select id="bM" aria-label="월"></select><select id="bD" aria-label="일"></select><input id="bBirth" type="hidden"></fieldset>
         <button class="acct-main" type="submit">저장하기</button>
       </form>
       <p class="acct-msg" id="mBirth" role="status"></p>
@@ -705,7 +709,7 @@ $("fSignup").addEventListener("submit", async e => {
   const r = await A.signUp(id, pw);
   busy($("fSignup"), false);
   if (r.msg) { mustAck = false; return say("mSignup", r.msg, true); }
-  $("sPw").value = ""; $("sBirth").value = "";
+  $("sPw").value = ""; pickS.reset();
   if (!r.signedIn) { mustAck = false; show("vLogin"); return say("mLogin", "가입은 됐습니다. 아이디와 비밀번호로 로그인해 주세요.", false); }
   await A.setBirthDate(birth); // 실패하면 다음 로그인 때 생년월일 입력 화면에서 다시 받습니다
   const c = await A.newCode();
@@ -751,6 +755,29 @@ $("fReset").addEventListener("submit", async e => {
   pending = { id, pw };
   showCode(r.code, "비밀번호를 바꿨습니다. 예전 복구 코드는 이제 쓸 수 없으니, 아래 새 코드를 따로 적어 두세요. 「적어 뒀습니다」를 누르면 로그인됩니다.");
 });
+
+/* 생년월일 선택: 년·월·일 드롭다운 → 숨은 값(YYYY-MM-DD) */
+function birthPicker(pre) {
+  const Y = $(pre + "Y"), M = $(pre + "M"), D = $(pre + "D"), H = $(pre + "Birth");
+  const yNow = new Date().getFullYear();
+  Y.innerHTML = '<option value="">년</option>' + Array.from({ length: yNow - 1929 }, (_, i) => `<option value="${yNow - i}">${yNow - i}년</option>`).join("");
+  M.innerHTML = '<option value="">월</option>' + Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}">${i + 1}월</option>`).join("");
+  const fillDays = () => {
+    const last = new Date(+Y.value || 2000, +M.value || 1, 0).getDate();
+    const cur = +D.value;
+    D.innerHTML = '<option value="">일</option>' + Array.from({ length: last }, (_, i) => `<option value="${i + 1}">${i + 1}일</option>`).join("");
+    if (cur && cur <= last) D.value = String(cur);
+  };
+  const sync = () => {
+    fillDays();
+    const y = +Y.value, m = +M.value, d = +D.value;
+    H.value = y && m && d ? `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}` : "";
+  };
+  Y.onchange = M.onchange = D.onchange = sync;
+  fillDays(); sync();
+  return { reset() { Y.value = M.value = D.value = ""; sync(); } };
+}
+const pickS = birthPicker("s"), pickB = birthPicker("b");
 
 /* 생년월일 입력: 한 번 저장하면 바꿀 수 없습니다 */
 $("fBirth").addEventListener("submit", async e => {
