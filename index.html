@@ -620,6 +620,9 @@ const A = window.RYN_ACCOUNT;
 const $ = id => document.getElementById(id);
 const dlg = $("acct"), btn = $("acctBtn");
 const SECTIONS = ["vLogin", "vSignup", "vCode", "vBirth", "vReset", "vAccount"];
+/* 사이트를 만드는 중이라 회원가입은 막아 둡니다. 열 때는 true로 바꾸세요. */
+const SIGNUP_OPEN = false;
+if (!SIGNUP_OPEN) document.querySelectorAll('[data-go="vSignup"]').forEach(b => { b.hidden = true; });
 const MSGS = ["mLogin", "mSignup", "mCode", "mBirth", "mReset", "mAcct", "mInfo"];
 const GAMES_ACC = [
   { id: "bookwarden", title: "Bookwarden", url: "https://bookwarden.ryngame.com/" },
@@ -702,6 +705,7 @@ $("fLogin").addEventListener("submit", async e => {
 /* 회원가입: 가입 → 복구 코드 한 번 보여 주기 → 적어 뒀습니다 */
 $("fSignup").addEventListener("submit", async e => {
   e.preventDefault();
+  if (!SIGNUP_OPEN) return say("mSignup", "지금은 회원가입을 받지 않습니다.", true);
   const id = $("sId").value.trim().toLowerCase(), pw = $("sPw").value, birth = $("sBirth").value;
   if (!birth) return say("mSignup", "생년월일을 넣어 주세요. 19세 이상 게임을 하려면 필요합니다.", true);
   mustAck = true;
